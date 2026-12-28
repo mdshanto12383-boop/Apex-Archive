@@ -1,0 +1,145 @@
+name: Generate & Publish Video Factory
+
+on:
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Video format (short, medium, deep_dive)"
+        required: true
+        default: "short"
+        type: choice
+        options:
+          - short
+          - medium
+          - deep_dive
+      slot:
+        description: "Publish slot (short_1, short_2, long)"
+        required: true
+        default: "short_1"
+        type: choice
+        options:
+          - short_1
+          - short_2
+          - long
+      languages:
+        description: "Comma-separated language codes"
+        required: false
+        default: "en,es,de,fr,pt,ja,ko"
+      topic:
+        description: "Optional forced topic title"
+        required: false
+        default: ""
+  workflow_call:
+    inputs:
+      format:
+        required: true
+        type: string
+      slot:
+        required: true
+        type: string
+      languages:
+        required: false
+        type: string
+        default: "en,es,de,fr,pt,ja,ko"
+
+concurrency:
+  group: apex-archive-video-factory-${{ inputs.format }}-${{ inputs.slot }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build_and_publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Free disk space if under 18GB
+        run: |
+          AVAIL_GB=$(df -BG / | awk 'NR==2{gsub("G","",$4); print $4}')
+          echo "Available disk: ${AVAIL_GB}GB"
+          if [ "$AVAIL_GB" -lt 18 ]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+            sudo apt-get clean || true
+          fi
+          df -h /
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-montserrat || sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-dejavu-core
+          fc-cache -fv > /dev/null 2>&1 || true
+
+      - name: Install Python dependencies
+        run: pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Ensure ambient SFX packs exist
+        run: |
+          if [ ! -f sfx/space/deep_space.wav ]; then
+            python scripts/generate_ambient_sfx.py
+          fi
+
+      - name: Run Apex Archive Video Factory
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_REFRESH_TOKEN_ES: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ES }}
+          YOUTUBE_REFRESH_TOKEN_DE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_DE }}
+          YOUTUBE_REFRESH_TOKEN_FR: ${{ secrets.YOUTUBE_REFRESH_TOKEN_FR }}
+          YOUTUBE_REFRESH_TOKEN_PT: ${{ secrets.YOUTUBE_REFRESH_TOKEN_PT }}
+          YOUTUBE_REFRESH_TOKEN_JA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_JA }}
+          YOUTUBE_REFRESH_TOKEN_KO: ${{ secrets.YOUTUBE_REFRESH_TOKEN_KO }}
+          FB_APP_ID: ${{ secrets.FB_APP_ID }}
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ID_ES: ${{ secrets.FB_PAGE_ID_ES }}
+          FB_PAGE_ID_DE: ${{ secrets.FB_PAGE_ID_DE }}
+          FB_PAGE_ID_FR: ${{ secrets.FB_PAGE_ID_FR }}
+          FB_PAGE_ID_PT: ${{ secrets.FB_PAGE_ID_PT }}
+          FB_PAGE_ID_JA: ${{ secrets.FB_PAGE_ID_JA }}
+          FB_PAGE_ID_KO: ${{ secrets.FB_PAGE_ID_KO }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_PAGE_ACCESS_TOKEN_ES: ${{ secrets.FB_PAGE_ACCESS_TOKEN_ES }}
+          FB_PAGE_ACCESS_TOKEN_DE: ${{ secrets.FB_PAGE_ACCESS_TOKEN_DE }}
+          FB_PAGE_ACCESS_TOKEN_FR: ${{ secrets.FB_PAGE_ACCESS_TOKEN_FR }}
+          FB_PAGE_ACCESS_TOKEN_PT: ${{ secrets.FB_PAGE_ACCESS_TOKEN_PT }}
+          FB_PAGE_ACCESS_TOKEN_JA: ${{ secrets.FB_PAGE_ACCESS_TOKEN_JA }}
+          FB_PAGE_ACCESS_TOKEN_KO: ${{ secrets.FB_PAGE_ACCESS_TOKEN_KO }}
+        run: |
+          EXTRA_TOPIC=""
+          if [ -n "${{ inputs.topic }}" ]; then
+            EXTRA_TOPIC="--topic ${{ inputs.topic }}"
+          fi
+          python main.py --format "${{ inputs.format }}" --slot "${{ inputs.slot }}" --languages "${{ inputs.languages || 'en,es,de,fr,pt,ja,ko' }}" $EXTRA_TOPIC
+
+      - name: Commit updated local DB & thumbnail guard
+        if: always()
+        run: |
+          git config user.name "Apex Archive Bot"
+          git config user.email "bot@apex-archive.local"
+          git add data/local_db.json data/recent_thumbnails.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): update local_db and recent_thumbnails [skip ci]"
+            git pull --rebase -X ours origin main || true
+            git push origin HEAD:main || true
+          fi

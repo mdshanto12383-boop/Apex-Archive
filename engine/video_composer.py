@@ -1,0 +1,258 @@
+import subprocess
+from pathlib import Path
+from typing import Dict, List
+
+from engine.config import FORMAT_SPECS, WATERMARK_PATH
+from engine.voice_synthesizer import apply_light_atempo, probe_duration
+
+
+def _fmt_ass_time(sec: float) -> str:
+    sec = max(0.0, sec)
+    h = int(sec // 3600)
+    m = int((sec % 3600) // 60)
+    s = sec % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def _esc_ass(text: str) -> str:
+    return text.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
+
+
+def _group_karaoke_chunks(words: List[str], max_words: int = 4) -> List[List[str]]:
+    """Group words into short punchy karaoke chunks and merge 1-word orphans."""
+    if not words:
+        return []
+    chunks = [words[i : i + max_words] for i in range(0, len(words), max_words)]
+    if len(chunks) >= 2 and len(chunks[-1]) == 1:
+        chunks[-2].extend(chunks[-1])
+        chunks.pop()
+    return chunks
+
+
+def generate_ass_subtitles(
+    scenes: List[Dict],
+    hook_text: str,
+    era_badge: str,
+    lang: str,
+    width: int,
+    height: int,
+    out_ass: Path,
+) -> Path:
+    """Create gold karaoke .ass subtitles with 1-word orphan merge + Top Hook banner + Era badge."""
+    font_name = "Noto Sans CJK JP" if lang == "ja" else ("Noto Sans CJK KR" if lang == "ko" else "Montserrat")
+    is_vert = height > width
+    sub_size = 64 if is_vert else 46
+    margin_v = 340 if is_vert else 95
+    hook_size = 54 if is_vert else 36
+    era_size = 34 if is_vert else 24
+
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {width}
+PlayResY: {height}
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Karaoke,{font_name},{sub_size},&H0042B9F5,&H00FCFAF8,&H000D0705,&H96000000,-1,0,0,0,100,100,1,0,1,5,2,2,70,70,{margin_v},1
+Style: Hook,{font_name},{hook_size},&H00FCFAF8,&H00FCFAF8,&H000D0705,&HC80D0705,-1,0,0,0,100,100,2,0,3,14,0,8,60,60,{180 if is_vert else 42},1
+Style: Era,{font_name},{era_size},&H00EED322,&H00EED322,&H000D0705,&HB40D0705,-1,0,0,0,100,100,3,0,3,10,0,8,60,60,{285 if is_vert else 98},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines = [header]
+    total_dur = sum(s["duration"] for s in scenes)
+    # Top Hook Banner & Era Badge for the opening 4.5s
+    if hook_text:
+        lines.append(
+            f"Dialogue: 2,0:00:00.00,{_fmt_ass_time(min(4.5, total_dur))},Hook,,0,0,0,,{_esc_ass(hook_text.upper() if lang not in ('ja', 'ko') else hook_text)}\n"
+        )
+    if era_badge:
+        lines.append(
+            f"Dialogue: 2,0:00:00.00,{_fmt_ass_time(min(6.0, total_dur))},Era,,0,0,0,,{_esc_ass(era_badge)}\n"
+        )
+
+    cursor = 0.0
+    for sc in scenes:
+        dur = sc["duration"]
+        text = (sc.get("narration") or "").strip()
+        words = text.split()
+        if not words and text:
+            words = [text]
+        chunks = _group_karaoke_chunks(words, max_words=4 if is_vert else 7)
+        if chunks:
+            total_chars = max(1, sum(len(" ".join(c)) for c in chunks))
+            t_local = cursor
+            for c in chunks:
+                chunk_str = " ".join(c)
+                c_dur = dur * (len(chunk_str) / total_chars)
+                # Build karaoke \k tags in centiseconds
+                k_parts = []
+                w_total_chars = max(1, sum(len(w) for w in c))
+                for w in c:
+                    cs = max(8, int(round(c_dur * 100 * (len(w) / w_total_chars))))
+                    k_parts.append(f"{{\\k{cs}}}{_esc_ass(w)}")
+                kara_text = " ".join(k_parts)
+                lines.append(
+                    f"Dialogue: 1,{_fmt_ass_time(t_local)},{_fmt_ass_time(t_local + c_dur)},Kara,,0,0,0,,{kara_text}\n"
+                )
+                t_local += c_dur
+        cursor += dur
+
+    out_ass.parent.mkdir(parents=True, exist_ok=True)
+    out_ass.write_text("".join(lines), encoding="utf-8")
+    return out_ass
+
+
+def _render_scene_clip(image_path: Path, duration: float, width: int, height: int, fps: int, out_mp4: Path, idx: int) -> Path:
+    """Render Ken Burns slow zoom/pan clip for a single scene."""
+    frames = max(int(duration * fps), fps)
+    # Alternate subtle zoom-in and zoom-out
+    if idx % 2 == 0:
+        z_expr = "min(zoom+0.0005,1.10)"
+    else:
+        z_expr = "if(lte(zoom,1.0),1.10,max(1.001,zoom-0.0005))"
+    vf = (
+        f"scale={width * 2}:{height * 2}:force_original_aspect_ratio=increase,"
+        f"crop={width * 2}:{height * 2},"
+        f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={fps},"
+        "format=yuv420p"
+    )
+    cmd = [
+        "ffmpeg", "-y", "-loop", "1", "-i", str(image_path),
+        "-vf", vf,
+        "-t", f"{duration:.3f}",
+        "-r", str(fps),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+        "-an", str(out_mp4),
+    ]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return out_mp4
+
+
+def _concat_with_xfade(clips: List[Path], durations: List[float], xfade_dur: float, out_mp4: Path) -> Path:
+    if len(clips) == 1:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(clips[0]), "-c", "copy", str(out_mp4)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        return out_mp4
+
+    # For large long-form videos (>18 clips), use fast concat demuxer to keep RAM safe on GH runners
+    if len(clips) > 18:
+        list_file = out_mp4.parent / "clips_concat.txt"
+        with open(list_file, "w", encoding="utf-8") as f:
+            for c in clips:
+                safe = str(c.resolve()).replace("\\", "/").replace("'", "'\\''")
+                f.write(f"file '{safe}'\n")
+        subprocess.run(
+            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(list_file), "-c", "copy", str(out_mp4)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        return out_mp4
+
+    inputs: List[str] = []
+    for c in clips:
+        inputs += ["-i", str(c)]
+
+    filters: List[str] = []
+    last_label = "[0:v]"
+    offset = max(0.2, durations[0] - xfade_dur)
+    for i in range(1, len(clips)):
+        out_label = f"[v{i}]" if i < len(clips) - 1 else "[vout]"
+        filters.append(f"{last_label}[{i}:v]xfade=transition=fade:duration={xfade_dur}:offset={offset:.3f}{out_label}")
+        last_label = out_label
+        offset += max(0.2, durations[i] - xfade_dur)
+
+    cmd = [
+        "ffmpeg", "-y", *inputs,
+        "-filter_complex", ";".join(filters),
+        "-map", "[vout]",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+        str(out_mp4),
+    ]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return out_mp4
+
+
+def verify_mp4(path: Path, video_format: str) -> float:
+    """Pre-upload MP4 existence, size, and duration safety guard."""
+    if not path.exists() or path.stat().st_size < 100_000:
+        raise RuntimeError(f"Invalid output MP4 (missing or too small): {path}")
+    dur = probe_duration(path)
+    if video_format == "short" and (dur < 20 or dur > 95):
+        raise RuntimeError(f"Short duration out of safe bounds: {dur:.2f}s")
+    if dur < 10:
+        raise RuntimeError(f"Video duration suspiciously short: {dur:.2f}s")
+    return dur
+
+
+def compose_video(
+    scenes: List[Dict],
+    mixed_audio: Path,
+    hook_text: str,
+    era_badge: str,
+    lang: str,
+    video_format: str,
+    work_dir: Path,
+    out_mp4: Path,
+) -> float:
+    spec = FORMAT_SPECS[video_format]
+    width, height, fps = spec["width"], spec["height"], spec["fps"]
+    xfade_dur = 0.35
+
+    total_audio_dur = probe_duration(mixed_audio)
+    # If Short > 80s, apply light atempo to bring down cleanly to ~75s
+    if video_format == "short" and total_audio_dur > 80.0:
+        adjusted_audio = work_dir / "audio_atempo.wav"
+        factor = total_audio_dur / 75.0
+        total_audio_dur = apply_light_atempo(mixed_audio, adjusted_audio, factor)
+        mixed_audio = adjusted_audio
+        scale = total_audio_dur / max(0.1, sum(s["duration"] for s in scenes))
+        for s in scenes:
+            s["duration"] = max(1.0, s["duration"] * scale)
+
+    clips: List[Path] = []
+    durs: List[float] = []
+    pad = xfade_dur if len(scenes) <= 18 else 0.0
+    for idx, sc in enumerate(scenes):
+        clip_dur = sc["duration"] + (pad if idx < len(scenes) - 1 else 0.0)
+        clip_path = work_dir / f"clip_{idx:03d}.mp4"
+        _render_scene_clip(Path(sc["image_path"]), clip_dur, width, height, fps, clip_path, idx)
+        clips.append(clip_path)
+        durs.append(clip_dur)
+
+    raw_video = work_dir / "raw_video.mp4"
+    _concat_with_xfade(clips, durs, xfade_dur, raw_video)
+
+    ass_path = generate_ass_subtitles(scenes, hook_text, era_badge, lang, width, height, work_dir / "subs.ass")
+    ass_escaped = str(ass_path.resolve()).replace("\\", "/").replace(":", "\\:")
+
+    inputs = ["-i", str(raw_video), "-i", str(mixed_audio)]
+    if WATERMARK_PATH.exists():
+        inputs += ["-i", str(WATERMARK_PATH)]
+        wm_w = 110 if height > width else 92
+        fc = (
+            f"[0:v]subtitles='{ass_escaped}'[sub];"
+            f"[2:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.55[wm];"
+            f"[sub][wm]overlay=W-w-36:36[vout]"
+        )
+    else:
+        fc = f"[0:v]subtitles='{ass_escaped}'[vout]"
+
+    out_mp4.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "ffmpeg", "-y", *inputs,
+        "-filter_complex", fc,
+        "-map", "[vout]", "-map", "1:a",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-r", str(fps),
+        "-shortest",
+        "-movflags", "+faststart",
+        str(out_mp4),
+    ]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return verify_mp4(out_mp4, video_format)

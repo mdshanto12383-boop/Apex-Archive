@@ -1,0 +1,6 @@
+name = "apex-archive-status-bot"
+main = "status_bot_worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+GITHUB_REPO = "mdshanto12383-boop/Apex-Archive"
