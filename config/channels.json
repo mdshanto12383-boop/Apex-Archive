@@ -30,8 +30,12 @@
       "voice": "en-US-AndrewMultilingualNeural",
       "voice_rate": "+0%",
       "subtitle_banner": "FORBIDDEN SCIENCE • COSMIC ANOMALIES • LOST ENGINEERING",
-      "slots": { "short_1": "09:00", "short_2": "14:00", "long": "19:30" },
-      "keywords": "Apex Archive forbidden science cosmic anomalies unexplained phenomena lost ancient engineering megalithic structures space mysteries science documentary",
+      "slots": {
+        "short_1": "09:00",
+        "short_2": "14:00",
+        "long": "19:30"
+      },
+      "keywords": "\"Apex Archive\" \"forbidden science\" \"cosmic anomalies\" \"unexplained phenomena\" \"lost ancient engineering\" \"ancient mysteries\" \"megalithic structures\" \"space mysteries\" \"deep space\" \"science documentary\" \"unresolved mysteries\" \"ancient civilizations\" \"mystery documentary\" \"history mysteries\" \"out of place artifacts\"",
       "bio": "Forbidden Science, Cosmic Anomalies, Unexplained Phenomena & Lost Ancient Engineering. High-retention investigations into humanity's deepest unresolved mysteries — zero fluff, pure evidence and wonder."
     },
     "es": {
@@ -49,8 +53,12 @@
       "voice": "es-MX-JorgeNeural",
       "voice_rate": "+0%",
       "subtitle_banner": "CIENCIA PROHIBIDA • ANOMALÍAS CÓSMICAS • INGENIERÍA PERDIDA",
-      "slots": { "short_1": "08:30", "short_2": "13:30", "long": "19:00" },
-      "keywords": "Apex Archive ciencia prohibida anomalías cósmicas fenómenos inexplicables ingeniería antigua perdida misterios del universo documental",
+      "slots": {
+        "short_1": "08:30",
+        "short_2": "13:30",
+        "long": "19:00"
+      },
+      "keywords": "\"Apex Archive Español\" \"ciencia prohibida\" \"anomalías cósmicas\" \"fenómenos inexplicables\" \"ingeniería antigua perdida\" \"misterios del universo\" \"civilizaciones antiguas\" \"misterios sin resolver\" \"estructuras megalíticas\" \"documental de ciencia\" \"misterios del espacio\" \"arqueología prohibida\" \"enigma\"",
       "bio": "Ciencia Prohibida, Anomalías Cósmicas, Fenómenos Inexplicables e Ingeniería Antigua Perdida. Documentales y relatos intensos sobre los mayores misterios sin resolver."
     },
     "de": {
@@ -68,8 +76,12 @@
       "voice": "de-DE-ConradNeural",
       "voice_rate": "+0%",
       "subtitle_banner": "VERBOTENE WISSENSCHAFT • KOSMISCHE ANOMALIEN • VERGESSENE TECHNIK",
-      "slots": { "short_1": "09:00", "short_2": "14:00", "long": "19:30" },
-      "keywords": "Apex Archive verbotene Wissenschaft kosmische Anomalien unerklärliche Phänomene vergessene Technik antike Megalithen Dokumentation",
+      "slots": {
+        "short_1": "09:00",
+        "short_2": "14:00",
+        "long": "19:30"
+      },
+      "keywords": "\"Apex Archive Deutsch\" \"verbotene Wissenschaft\" \"kosmische Anomalien\" \"unerklärliche Phänomene\" \"vergessene Technik\" \"antike Megalithen\" \"Geheimnisse des Universums\" \"ungelöste Rätsel\" \"vergangene Zivilisationen\" \"Wissenschaft Dokumentation\" \"Weltraum Rätsel\" \"Archäologie Rätsel\"",
       "bio": "Verbotene Wissenschaft, kosmische Anomalien, unerklärliche Phänomene und vergessene antike Technik. Packende Dokumentationen über die größten ungelösten Rätsel der Menschheit."
     },
     "fr": {
@@ -87,8 +99,12 @@
       "voice": "fr-FR-HenriNeural",
       "voice_rate": "+0%",
       "subtitle_banner": "SCIENCE INTERDITE • ANOMALIES COSMIQUES • INGÉNIERIE PERDUE",
-      "slots": { "short_1": "09:30", "short_2": "14:30", "long": "20:00" },
-      "keywords": "Apex Archive science interdite anomalies cosmiques phénomènes inexpliqués ingénierie antique perdue mystères de l'espace documentaire",
+      "slots": {
+        "short_1": "09:30",
+        "short_2": "14:30",
+        "long": "20:00"
+      },
+      "keywords": "\"Apex Archive Français\" \"science interdite\" \"anomalies cosmiques\" \"phénomènes inexpliqués\" \"ingénierie antique perdue\" \"mystères de l'espace\" \"civilisations perdues\" \"mystères non résolus\" \"structures mégalithiques\" \"documentaire science\" \"archéologie interdite\" \"énigmes\"",
       "bio": "Science Interdite, Anomalies Cosmiques, Phénomènes Inexpliqués et Ingénierie Antique Perdue. Enquêtes captivantes sur les plus grands mystères non résolus."
     },
     "pt": {
@@ -106,8 +122,12 @@
       "voice": "pt-BR-AntonioNeural",
       "voice_rate": "+0%",
       "subtitle_banner": "CIÊNCIA PROIBIDA • ANOMALIAS CÓSMICAS • ENGENHARIA PERDIDA",
-      "slots": { "short_1": "08:30", "short_2": "13:30", "long": "19:30" },
-      "keywords": "Apex Archive ciência proibida anomalias cósmicas fenômenos inexplicáveis engenharia antiga perdida mistérios do cosmos documentário",
+      "slots": {
+        "short_1": "08:30",
+        "short_2": "13:30",
+        "long": "19:30"
+      },
+      "keywords": "\"Apex Archive Português\" \"ciência proibida\" \"anomalias cósmicas\" \"fenômenos inexplicáveis\" \"engenharia antiga perdida\" \"mistérios do cosmos\" \"civilizações antigas\" \"mistérios sem solução\" \"estruturas megalíticas\" \"documentário ciência\" \"mistérios do espaço\" \"arqueologia proibida\"",
       "bio": "Ciência Proibida, Anomalias Cósmicas, Fenômenos Inexplicáveis e Engenharia Antiga Perdida. Documentários envolventes sobre os maiores mistérios ainda sem resposta."
     },
     "ja": {
@@ -125,8 +145,12 @@
       "voice": "ja-JP-KeitaNeural",
       "voice_rate": "+0%",
       "subtitle_banner": "禁断の科学 • 宇宙の異常現象 • 失われた古代技術",
-      "slots": { "short_1": "10:00", "short_2": "15:00", "long": "20:00" },
-      "keywords": "Apex Archive 禁断の科学 宇宙の異常現象 未解明現象 失われた古代技術 オーパーツ ドキュメンタリー",
+      "slots": {
+        "short_1": "10:00",
+        "short_2": "15:00",
+        "long": "20:00"
+      },
+      "keywords": "\"Apex Archive 日本語\" \"禁断の科学\" \"宇宙の異常現象\" \"未解明現象\" \"失われた古代技術\" \"オーパーツ\" \"超古代文明\" \"宇宙ミステリー\" \"都市伝説\" \"ドキュメンタリー\" \"科学ミステリー\" \"古代遺跡\" \"謎\"",
       "bio": "禁断の科学、宇宙の異常現象、未解明現象、そして失われた古代技術。人類がまだ解き明かせない最大の謎を高密度ドキュメンタリーでお届けします。"
     },
     "ko": {
@@ -144,8 +168,12 @@
       "voice": "ko-KR-InJoonNeural",
       "voice_rate": "+0%",
       "subtitle_banner": "금지된 과학 • 우주의 이상 현상 • 사라진 고대 공학",
-      "slots": { "short_1": "10:30", "short_2": "15:30", "long": "20:30" },
-      "keywords": "Apex Archive 금지된 과학 우주의 이상 현상 미스터리 사라진 고대 공학 초고대 문명 다큐멘터리",
+      "slots": {
+        "short_1": "10:30",
+        "short_2": "15:30",
+        "long": "20:30"
+      },
+      "keywords": "\"Apex Archive 한국어\" \"금지된 과학\" \"우주의 이상 현상\" \"사라진 고대 공학\" \"초고대 문명\" \"미스터리\" \"우주 미스터리\" \"미해결 사건\" \"고대 유적\" \"과학 다큐멘터리\" \"불가사의\" \"오파츠\"",
       "bio": "금지된 과학, 우주의 이상 현상, 설명되지 않는 미스터리 그리고 사라진 고대 공학. 인류의 가장 깊은 수수께끼를 몰입감 있는 다큐멘터리로 탐구합니다."
     }
   }
