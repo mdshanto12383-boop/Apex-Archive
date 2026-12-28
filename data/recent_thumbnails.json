@@ -1,3 +1,28 @@
 {
-  "history": []
+  "history": [
+    {
+      "video_id": null,
+      "language": "de",
+      "bg_hash": "72a1524fa198b0bd",
+      "prompt": "Cinematic dark obsidian cosmic documentary thumbnail art showing a massive vintage radio telescope aimed at a glowing mysterious nebula, no text, no logos",
+      "headline": "DAS WOW-SIGNAL",
+      "created_at": "2026-12-28T20:35:08.397218+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "fr",
+      "bg_hash": "3bb46f3bcd2b8a4b",
+      "prompt": "Cinematic dark obsidian cosmic documentary thumbnail art showing a massive vintage radio telescope aimed at a glowing mysterious nebula, no text, no logos, dramatic alternate camera angle, deep cosmic gold rim light",
+      "headline": "LE SIGNAL WOW",
+      "created_at": "2026-12-28T20:37:14.895731+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "ja",
+      "bg_hash": "d974df5beae4646f",
+      "prompt": "Cinematic dark obsidian cosmic documentary thumbnail art showing a massive vintage radio telescope aimed at a glowing mysterious nebula, no text, no logos, dramatic alternate camera angle, deep cosmic gold rim light",
+      "headline": "伝説の「WOW!」",
+      "created_at": "2026-12-28T20:40:06.342999+00:00"
+    }
+  ]
 }

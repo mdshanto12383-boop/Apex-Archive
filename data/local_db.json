@@ -1,5 +1,176 @@
 {
-  "videos": [],
-  "used_topics": [],
-  "publish_logs": []
+  "videos": [
+    {
+      "topic_key": "the-1977-wow-signal-points-to-deep-space-mystery-8d0f6c04",
+      "topic_title": "The 1977 Wow! Signal Points To Deep Space Mystery",
+      "format": "short",
+      "slot_name": "short_1",
+      "language": "de",
+      "title": "Die 72-Sekunden-Botschaft aus dem Nichts",
+      "description": "Im August 1977 fing ein riesiges Radioteleskop in Ohio ein schmalbandiges Signal ein, das so intensiv und anomal war, dass der diensthabende Astronom nur ein einziges Wort auf den Ausdruck schrieb: Wow!\n\nJahrzehnte später streiten Forscher noch immer über dessen Ursprung. War es ein irdisches Artefakt oder ein Signal aus den Tiefen des Alls?",
+      "caption": "Die 72-Sekunden-Botschaft aus dem Nichts\n\n1977 entdeckten Astronomen ein kraftvolles 72-sekündiges Funksignal aus dem All, das nie erklärt werden konnte. Bis heute debattieren Forscher, ob es der erste Kontakt der Menschheit mit einer außerirdischen Intelligenz war.\n\n#WowSignal #WeltraumMysterium #Astronomie #Unerklärt #ApexArchive",
+      "tags": [
+        "Wow-Signal",
+        "1977",
+        "Tiefer Raum",
+        "Astronomie-Mötsel",
+        "Außerirdische Signale",
+        "Kosmische Anomalie",
+        "Unerklärt",
+        "Apex Archive"
+      ],
+      "era_badge": "1977 • TIEFER RAUM",
+      "hook_text": "Eine 72-Sekunden-Botschaft aus dem Nichts",
+      "first_comment_text": "Glaubt ihr, das Wow!-Signal war eine außerirdische Übertragung oder ein seltenes Naturphänomen, das wir noch nicht entdeckt haben?",
+      "duration_seconds": 53.68,
+      "scheduled_publish_at": "2026-12-29T08:00:00+00:00",
+      "thumbnail_prompt": "Cinematic dark obsidian cosmic documentary thumbnail art showing a massive vintage radio telescope aimed at a glowing mysterious nebula, no text, no logos",
+      "thumbnail_bg_hash": "72a1524fa198b0bd",
+      "thumbnail_headline": "DAS WOW-SIGNAL",
+      "id": "b332e07f-c3aa-4cb7-8353-b8c3ae3fb261",
+      "created_at": "2026-12-28T20:35:09.055852+00:00",
+      "updated_at": "2026-12-28T20:35:23.167619+00:00",
+      "youtube_video_id": "n3WL2Mk3aCk",
+      "youtube_url": "https://youtube.com/shorts/n3WL2Mk3aCk",
+      "youtube_status": "scheduled",
+      "facebook_video_id": "1494087696262995",
+      "facebook_post_id": "122094818835610383",
+      "facebook_url": "https://www.facebook.com/reel/1494087696262995",
+      "facebook_status": "published"
+    },
+    {
+      "topic_key": "the-1977-wow-signal-points-to-deep-space-mystery-8d0f6c04",
+      "topic_title": "The 1977 Wow! Signal Points To Deep Space Mystery",
+      "format": "short",
+      "slot_name": "short_1",
+      "language": "fr",
+      "title": "Le message de nulle part qui a duré 72 secondes",
+      "description": "En août 1977, un immense radiotélescope en Ohio a intercepté un signal à bande étroite si intense et anormal qu'il a poussé l'astronome de service à écrire un seul mot sur la feuille : Wow !\n\nDes décennies plus tard, les chercheurs débatten encore de son origine. Était-ce un artéfact terrestre ou une balise extraterrestre venue du fin fond de l'espace ?",
+      "caption": "Le message de nulle part qui a duré 72 secondes\n\nEn 1977, des astronomes ont détecté un puissant signal radio de 72 secondes provenant de l'espace profond qui n'a jamais été expliqué. À ce jour, les chercheurs se demandent s'il s'agissait du premier contact de l'humanité avec une intelligence extraterrestre.\n\n#SignalWow #MystereSpatial #Astronomie #Inexplique #ApexArchive",
+      "tags": [
+        "Signal Wow",
+        "1977",
+        "Espace Profond",
+        "Mystère Astronomique",
+        "Signaux Extraterrestres",
+        "Anomalie Cosmique",
+        "Inexpliqué",
+        "Apex Archive"
+      ],
+      "era_badge": "1977 • ESPACE PROFOND",
+      "hook_text": "Un message de nulle part de 72 secondes",
+      "first_comment_text": "Pensez-vous que le signal Wow ! était une transmission extraterrestre ou un rare phénomène naturel que nous n'avons pas encore découvert ?",
+      "duration_seconds": 51.0,
+      "scheduled_publish_at": "2026-12-29T08:30:00+00:00",
+      "thumbnail_prompt": "Cinematic dark obsidian cosmic documentary thumbnail art showing a massive vintage radio telescope aimed at a glowing mysterious nebula, no text, no logos, dramatic alternate camera angle, deep cosmic gold rim light",
+      "thumbnail_bg_hash": "3bb46f3bcd2b8a4b",
+      "thumbnail_headline": "LE SIGNAL WOW",
+      "id": "88ddb408-eb5f-4f4e-a717-6c87599a4a6a",
+      "created_at": "2026-12-28T20:37:15.448075+00:00",
+      "updated_at": "2026-12-28T20:37:28.698590+00:00",
+      "youtube_video_id": "DovaFToXtFM",
+      "youtube_url": "https://youtube.com/shorts/DovaFToXtFM",
+      "youtube_status": "scheduled",
+      "facebook_video_id": "1177514801837409",
+      "facebook_post_id": "122099194815604258",
+      "facebook_url": "https://www.facebook.com/reel/1177514801837409",
+      "facebook_status": "published"
+    },
+    {
+      "topic_key": "the-1977-wow-signal-points-to-deep-space-mystery-8d0f6c04",
+      "topic_title": "The 1977 Wow! Signal Points To Deep Space Mystery",
+      "format": "short",
+      "slot_name": "short_1",
+      "language": "ja",
+      "title": "謎の72秒間メッセージ",
+      "description": "1977年8月、オハイオ州の巨大な電波望遠鏡が、あまりにも強力で異常な狭帯域シグナルを受信した。当番の天文学者はプリントアウト用紙にただ一言、こう書き残した。「Wow!（うわぁ！）」\n\n数十年を経た現在でも、研究者たちはその発信源をめぐり議論を続けている。地球上の機器の干渉か、それとも深宇宙からの異星人のビーコンだったのか？",
+      "caption": "謎の72秒間メッセージ\n\n1977年、天文学者たちが深宇宙から発せられた強力な72秒間の電波シグナルを検知したが、その正体はいまだに解明されていない。今日に至るまで、これが人類と異星知性体とのファーストコンタクトだったのかどうか、研究者たちの議論が続いている。\n\n#ワウシグナル #宇宙の謎 #天文学 #未解決 #ApexArchive",
+      "tags": [
+        "ワウシグナル",
+        "1977年",
+        "深宇宙",
+        "天文学の謎",
+        "エイリアンシグナル",
+        "宇宙の異常現象",
+        "未解決",
+        "Apex Archive"
+      ],
+      "era_badge": "1977年 • 深宇宙",
+      "hook_text": "謎の72秒間メッセージ",
+      "first_comment_text": "ワウシグナルは異星からの通信だと思いますか？それとも、まだ人類が発見していない未知の自然現象だと思いますか？",
+      "duration_seconds": 64.6,
+      "scheduled_publish_at": "2026-12-29T01:00:00+00:00",
+      "thumbnail_prompt": "Cinematic dark obsidian cosmic documentary thumbnail art showing a massive vintage radio telescope aimed at a glowing mysterious nebula, no text, no logos, dramatic alternate camera angle, deep cosmic gold rim light",
+      "thumbnail_bg_hash": "d974df5beae4646f",
+      "thumbnail_headline": "伝説の「WOW!」",
+      "id": "54b80013-03ed-450d-8d08-34ddcae087e0",
+      "created_at": "2026-12-28T20:40:07.195801+00:00",
+      "updated_at": "2026-12-28T20:40:19.770562+00:00",
+      "youtube_video_id": "sEf6A1tXWf0",
+      "youtube_url": "https://youtube.com/shorts/sEf6A1tXWf0",
+      "youtube_status": "scheduled",
+      "facebook_video_id": "1474377661349467",
+      "facebook_post_id": "122093375817613442",
+      "facebook_url": "https://www.facebook.com/reel/1474377661349467",
+      "facebook_status": "published"
+    }
+  ],
+  "used_topics": [
+    {
+      "topic_key": "the-1977-wow-signal-points-to-deep-space-mystery-8d0f6c04",
+      "topic_title": "The 1977 Wow! Signal Points To Deep Space Mystery",
+      "format": "short",
+      "used_at": "2026-12-28T20:41:13.184955+00:00"
+    }
+  ],
+  "publish_logs": [
+    {
+      "video_id": "b332e07f-c3aa-4cb7-8353-b8c3ae3fb261",
+      "platform": "youtube",
+      "language": "de",
+      "status": "ok",
+      "message": "https://youtube.com/shorts/n3WL2Mk3aCk",
+      "created_at": "2026-12-28T20:35:13.722867+00:00"
+    },
+    {
+      "video_id": "b332e07f-c3aa-4cb7-8353-b8c3ae3fb261",
+      "platform": "facebook",
+      "language": "de",
+      "status": "ok",
+      "message": "https://www.facebook.com/reel/1494087696262995",
+      "created_at": "2026-12-28T20:35:23.880823+00:00"
+    },
+    {
+      "video_id": "88ddb408-eb5f-4f4e-a717-6c87599a4a6a",
+      "platform": "youtube",
+      "language": "fr",
+      "status": "ok",
+      "message": "https://youtube.com/shorts/DovaFToXtFM",
+      "created_at": "2026-12-28T20:37:20.050082+00:00"
+    },
+    {
+      "video_id": "88ddb408-eb5f-4f4e-a717-6c87599a4a6a",
+      "platform": "facebook",
+      "language": "fr",
+      "status": "ok",
+      "message": "https://www.facebook.com/reel/1177514801837409",
+      "created_at": "2026-12-28T20:37:28.944760+00:00"
+    },
+    {
+      "video_id": "54b80013-03ed-450d-8d08-34ddcae087e0",
+      "platform": "youtube",
+      "language": "ja",
+      "status": "ok",
+      "message": "https://youtube.com/shorts/sEf6A1tXWf0",
+      "created_at": "2026-12-28T20:40:10.849063+00:00"
+    },
+    {
+      "video_id": "54b80013-03ed-450d-8d08-34ddcae087e0",
+      "platform": "facebook",
+      "language": "ja",
+      "status": "ok",
+      "message": "https://www.facebook.com/reel/1474377661349467",
+      "created_at": "2026-12-28T20:40:20.477565+00:00"
+    }
+  ]
 }
