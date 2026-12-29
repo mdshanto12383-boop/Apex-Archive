@@ -115,6 +115,36 @@ class Database:
         local = self._read_local()
         return [r["topic_key"] for r in local.get("used_topics", [])][-limit:]
 
+    def is_already_published(self, topic_key: str, language: str, fmt: str) -> bool:
+        """Strict zero-duplicate check before rendering/uploading a language."""
+        rows = self._sb_get(
+            "videos",
+            {
+                "select": "id,youtube_status,facebook_status",
+                "topic_key": f"eq.{topic_key}",
+                "language": f"eq.{language}",
+                "format": f"eq.{fmt}",
+                "limit": "5",
+            },
+        )
+        if rows is not None:
+            return any(
+                r.get("youtube_status") in ("scheduled", "published")
+                or r.get("facebook_status") == "published"
+                for r in rows
+            )
+        local = self._read_local()
+        return any(
+            v.get("topic_key") == topic_key
+            and v.get("language") == language
+            and v.get("format") == fmt
+            and (
+                v.get("youtube_status") in ("scheduled", "published")
+                or v.get("facebook_status") == "published"
+            )
+            for v in local.get("videos", [])
+        )
+
     def mark_topic_used(self, topic_key: str, topic_title: str, fmt: str) -> None:
         now = _utc_now_iso()
         self._sb_post(
@@ -126,6 +156,8 @@ class Database:
             local["used_topics"].append(
                 {"topic_key": topic_key, "topic_title": topic_title, "format": fmt, "used_at": now}
             )
+            if len(local["used_topics"]) > 300:
+                local["used_topics"] = local["used_topics"][-300:]
             self._write_local(local)
 
     def insert_video(self, record: Dict[str, Any]) -> Dict[str, Any]:
@@ -140,9 +172,9 @@ class Database:
 
         local = self._read_local()
         local["videos"].append(rec)
-        # Keep local DB compact (last 350 records)
-        if len(local["videos"]) > 350:
-            local["videos"] = local["videos"][-350:]
+        # Keep local DB compact (last 250 records) so repo stays lightweight
+        if len(local["videos"]) > 250:
+            local["videos"] = local["videos"][-250:]
         self._write_local(local)
         return rec
 

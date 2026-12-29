@@ -42,6 +42,20 @@ LANG_NAMES = {
 }
 
 
+def _wipe_dir_contents(folder: Path) -> None:
+    """Safely remove all temporary/output leftovers so nothing ever accumulates."""
+    if not folder.exists():
+        return
+    for item in folder.iterdir():
+        try:
+            if item.is_dir():
+                shutil.rmtree(item, ignore_errors=True)
+            else:
+                item.unlink(missing_ok=True)
+        except Exception:
+            pass
+
+
 def run_batch(
     video_format: str = "short",
     slot_name: str = "short_1",
@@ -50,6 +64,8 @@ def run_batch(
     forced_topic: Optional[str] = None,
 ) -> Dict[str, Any]:
     ensure_dirs()
+    _wipe_dir_contents(TEMP_DIR)
+    _wipe_dir_contents(OUTPUT_DIR)
     db = Database()
     langs = languages or LANGUAGE_ORDER
     spec = FORMAT_SPECS[video_format]
@@ -99,6 +115,10 @@ def run_batch(
             }
 
             try:
+                if not dry_run and db.is_already_published(topic["topic_key"], lang, video_format):
+                    print(f"[Pipeline] SKIP duplicate: {lang} already scheduled/published for {topic['topic_key']}")
+                    continue
+
                 loc = localize_script(master, lang, LANG_NAMES[lang])
                 for idx, sc in enumerate(loc["scenes"]):
                     sc["image_path"] = shared_visuals[idx % len(shared_visuals)]
@@ -234,13 +254,16 @@ def run_batch(
             finally:
                 shutil.rmtree(work_dir, ignore_errors=True)
                 if not dry_run:
-                    for p in (out_mp4, thumb_path):
+                    for p in (out_mp4, thumb_path, OUTPUT_DIR / f"thumb_bg_{lang}.jpg"):
                         if p.exists():
                             p.unlink(missing_ok=True)
             results.append(res_entry)
 
         db.mark_topic_used(topic["topic_key"], topic["topic_title"], video_format)
         shutil.rmtree(shared_img_dir, ignore_errors=True)
+        if not dry_run:
+            _wipe_dir_contents(TEMP_DIR)
+            _wipe_dir_contents(OUTPUT_DIR)
 
         if not dry_run:
             send_batch_summary_telegram(topic["topic_title"], video_format, slot_name, results)

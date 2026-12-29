@@ -184,6 +184,9 @@ def generate_thumbnail(
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(out_path, quality=94)
+    # Remove intermediate background image immediately so output/ never accumulates files
+    if bg_path.exists():
+        bg_path.unlink(missing_ok=True)
 
     db.record_thumbnail(video_id, lang, chosen_hash, bg_prompt, final_headline)
     return {
