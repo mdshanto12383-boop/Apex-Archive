@@ -628,14 +628,17 @@
       "thumbnail_headline": "ANCIENT REACTOR",
       "id": "da1e4dc4-ee5b-4655-8e82-ab2bef0b4041",
       "created_at": "2026-12-29T20:35:34.475510+00:00",
-      "updated_at": "2026-12-29T20:35:49.314276+00:00",
+      "updated_at": "2026-12-29T22:02:36.333179+00:00",
       "youtube_video_id": "bWUXqYxOAX4",
       "youtube_url": "https://youtube.com/shorts/bWUXqYxOAX4",
       "youtube_status": "scheduled",
       "facebook_video_id": "1187025684256038",
       "facebook_post_id": "122097725775607241",
       "facebook_url": "https://www.facebook.com/reel/1187025684256038",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1187025684256038_1715271323342346",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-29T22:02:36.333160+00:00"
     },
     {
       "topic_key": "the-2-billion-year-old-nuclear-reactor-in-gabon-a3e4a16a",
@@ -780,14 +783,17 @@
       "thumbnail_headline": "REATOR ANTIGO",
       "id": "3a907769-226a-45a3-a4b7-adc8f47f91b4",
       "created_at": "2026-12-29T20:50:21.917122+00:00",
-      "updated_at": "2026-12-29T20:50:37.775247+00:00",
+      "updated_at": "2026-12-29T22:02:40.928539+00:00",
       "youtube_video_id": "1gULsnBofWs",
       "youtube_url": "https://youtube.com/shorts/1gULsnBofWs",
       "youtube_status": "scheduled",
       "facebook_video_id": "2242512683013073",
       "facebook_post_id": "122097882633607236",
       "facebook_url": "https://www.facebook.com/reel/2242512683013073",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "2242512683013073_1928028451975337",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-29T22:02:40.928520+00:00"
     },
     {
       "topic_key": "the-2-billion-year-old-nuclear-reactor-in-gabon-a3e4a16a",
@@ -1340,6 +1346,22 @@
       "status": "ok",
       "message": "https://www.facebook.com/reel/1836577424225885",
       "created_at": "2026-12-29T20:56:59.462615+00:00"
+    },
+    {
+      "video_id": "da1e4dc4-ee5b-4655-8e82-ab2bef0b4041",
+      "platform": "comment",
+      "language": "en",
+      "status": "ok",
+      "message": "1187025684256038_1715271323342346",
+      "created_at": "2026-12-29T22:02:36.921538+00:00"
+    },
+    {
+      "video_id": "3a907769-226a-45a3-a4b7-adc8f47f91b4",
+      "platform": "comment",
+      "language": "pt",
+      "status": "ok",
+      "message": "2242512683013073_1928028451975337",
+      "created_at": "2026-12-29T22:02:41.518862+00:00"
     }
   ]
 }
