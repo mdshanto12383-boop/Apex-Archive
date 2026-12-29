@@ -27,6 +27,7 @@ GEMINI_MODEL_CHAIN = [
     "gemini-3.5-flash-lite",
     "gemini-3.5-flash",
     "gemini-3.6-flash",
+    "gemini-3.7-flash",
 ]
 
 # Auto-DST IANA timezone publish slots (local time 08:00 - 22:00)
@@ -118,7 +119,7 @@ def compute_next_publish_time_utc(
 
 
 def format_bd_day_label(dt_utc: datetime) -> str:
-    """Return Asia/Dhaka clean label: 'আজ HH:MM BST' or 'কাল HH:MM BST'."""
+    """Return Asia/Dhaka clean label matching reference dashboard: 'আজ 8:00 PM' or 'কাল 1:00 AM'."""
     bd_tz = ZoneInfo("Asia/Dhaka")
     now_bd = datetime.now(timezone.utc).astimezone(bd_tz)
     target_bd = dt_utc.astimezone(bd_tz)
@@ -128,7 +129,10 @@ def format_bd_day_label(dt_utc: datetime) -> str:
         day_word = "কাল"
     else:
         day_word = target_bd.strftime("%d %b")
-    return f"{day_word} {target_bd.strftime('%I:%M %p')} BST"
+    hour_12 = target_bd.strftime("%I").lstrip("0") or "12"
+    minute = target_bd.strftime("%M")
+    ampm = target_bd.strftime("%p")
+    return f"{day_word} {hour_12}:{minute} {ampm}"
 
 
 def ensure_dirs() -> None:

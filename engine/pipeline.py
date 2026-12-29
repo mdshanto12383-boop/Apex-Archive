@@ -124,6 +124,7 @@ def run_batch(
                     work_dir,
                     out_mp4,
                 )
+                res_entry["duration_s"] = round(final_dur, 2)
 
                 fb_caption = format_fb_caption(
                     loc.get("title", topic["topic_title"]),

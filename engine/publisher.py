@@ -288,13 +288,28 @@ def send_batch_summary_telegram(
     slot_name: str,
     results: List[Dict[str, Any]],
 ) -> None:
-    yt_ok = sum(1 for r in results if r.get("yt_ok"))
-    fb_ok = sum(1 for r in results if r.get("fb_ok"))
     total = len(results)
+    both_ok = sum(1 for r in results if r.get("yt_ok") and r.get("fb_ok"))
+    status_badge = f"{both_ok}/{total} OK" if both_ok == total else f"{both_ok}/{total}"
+
+    if video_format == "short":
+        fmt_label = "Short #2" if slot_name == "short_2" else "Short #1"
+    elif video_format == "deep_dive":
+        fmt_label = "Deep-Dive 30-40m"
+    else:
+        fmt_label = "Long 8-12m"
+
+    durs = [float(r["duration_s"]) for r in results if r.get("duration_s")]
+    avg_dur = (sum(durs) / len(durs)) if durs else 0.0
+    if video_format == "short":
+        dur_str = f"{avg_dur:.1f}s"
+    else:
+        dur_str = f"{avg_dur / 60.0:.1f}m"
+
+    safe_topic = topic_title.replace("<", "&lt;").replace(">", "&gt;")
     lines = [
-        f"<b>Apex Archive</b> — <code>{video_format.upper()}</code> ({slot_name})",
-        f"<b>Topic:</b> {topic_title.replace('<', '&lt;').replace('>', '&gt;')}",
-        f"<b>Status:</b> YT {yt_ok}/{total} • FB {fb_ok}/{total}",
+        f"<b>Apex Archive — {fmt_label} ({dur_str}) • {status_badge}</b>",
+        f"📌 {safe_topic}",
         "",
     ]
     for r in results:
@@ -302,5 +317,5 @@ def send_batch_summary_telegram(
         pub_label = format_bd_day_label(r["publish_at_utc"])
         yt_part = f'<a href="{r["yt_url"]}">YT</a>' if r.get("yt_ok") else "YT ❌"
         fb_part = f'<a href="{r["fb_url"]}">FB</a>' if r.get("fb_ok") else "FB ❌"
-        lines.append(f"• <b>{lang}</b> | {pub_label} | {yt_part} • {fb_part}")
+        lines.append(f"🌐 {lang} — {pub_label} | {yt_part} • {fb_part}")
     send_telegram_html("\n".join(lines))

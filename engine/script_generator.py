@@ -39,7 +39,7 @@ def _call_gemini(prompt: str, max_tokens: int = 8192, temperature: float = 0.85,
     last_err = None
     for model in GEMINI_MODEL_CHAIN:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 r = requests.post(url, json=payload, timeout=90)
                 if r.status_code == 200:
@@ -53,8 +53,21 @@ def _call_gemini(prompt: str, max_tokens: int = 8192, temperature: float = 0.85,
                 last_err = f"{model} HTTP {r.status_code}: {r.text[:200]}"
             except Exception as exc:
                 last_err = f"{model} ERR: {exc}"
-            time.sleep(2 * (attempt + 1))
+            time.sleep(3 * (attempt + 1))
     raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
+
+
+def _call_gemini_json(prompt: str, max_tokens: int = 8192, temperature: float = 0.8) -> Any:
+    """Retry Gemini JSON generation up to 3 times if output truncates or fails to parse."""
+    last_err = None
+    for attempt in range(3):
+        try:
+            raw = _call_gemini(prompt, max_tokens=max_tokens, temperature=temperature, json_mode=True)
+            return _extract_json(raw)
+        except Exception as exc:
+            last_err = exc
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"Gemini JSON parse failed after 3 attempts: {last_err}")
 
 
 def _extract_json(raw: str) -> Any:
@@ -342,13 +355,13 @@ Source JSON:
 }, ensure_ascii=False)}
 
 Return STRICT JSON with the exact same keys."""
-    loc_meta = _extract_json(_call_gemini(meta_prompt, max_tokens=2048, json_mode=True))
+    loc_meta = _call_gemini_json(meta_prompt, max_tokens=4096)
     loc_meta["hashtags"] = dedupe_hashtags(loc_meta.get("hashtags", []), limit=5, lang=lang)
 
-    # Batched 12-scene localization
+    # Batched 12-scene localization with JSON parse retries & higher token ceiling for CJK
     src_scenes = master.get("scenes", [])
     loc_scenes: List[Dict[str, str]] = []
-    batch_size = 12
+    batch_size = 10 if lang in ("ja", "ko") else 12
     for i in range(0, len(src_scenes), batch_size):
         chunk = src_scenes[i : i + batch_size]
         narrations = [s.get("narration", "") for s in chunk]
@@ -358,7 +371,10 @@ Source JSON array:
 {json.dumps(narrations, ensure_ascii=False)}
 
 Return STRICT JSON array of {len(narrations)} translated strings."""
-        translated = _extract_json(_call_gemini(sc_prompt, max_tokens=4096, json_mode=True))
+        try:
+            translated = _call_gemini_json(sc_prompt, max_tokens=8192)
+        except Exception:
+            translated = narrations
         if not isinstance(translated, list) or len(translated) != len(chunk):
             translated = narrations
         for orig, trans in zip(chunk, translated):
