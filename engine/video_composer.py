@@ -18,6 +18,27 @@ def _esc_ass(text: str) -> str:
     return text.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
+def _chunk_cjk_text(text: str, max_chars: int = 14) -> List[List[str]]:
+    """Split Japanese/Korean sentences without spaces into clean compact chunks."""
+    clean = text.replace(" ", "")
+    if not clean:
+        return []
+    chunks: List[List[str]] = []
+    cur = ""
+    punct = set("。、！？.,!?・：:")
+    for ch in clean:
+        cur += ch
+        if (len(cur) >= max_chars) or (ch in punct and len(cur) >= max_chars // 2):
+            chunks.append([cur])
+            cur = ""
+    if cur:
+        if chunks and len(cur) <= 3:
+            chunks[-1][0] += cur
+        else:
+            chunks.append([cur])
+    return chunks
+
+
 def _group_karaoke_chunks(words: List[str], max_words: int = 4) -> List[List[str]]:
     """Group words into short punchy karaoke chunks and merge 1-word orphans."""
     if not words:
@@ -38,13 +59,18 @@ def generate_ass_subtitles(
     height: int,
     out_ass: Path,
 ) -> Path:
-    """Create gold karaoke .ass subtitles with 1-word orphan merge + Top Hook banner + Era badge."""
+    """Clean, high-retention gold karaoke .ass subtitles locked in the bottom safe-zone.
+    - On 16:9 long-form (medium/deep_dive): NO distracting top text boxes!
+    - On 9:16 vertical Shorts/Reels: sleek subtle opening Hook/Era placed safely below top UI (2.8s max).
+    - Smart CJK chunking for Japanese/Korean so lines never overflow or jump upward.
+    """
     font_name = "Noto Sans CJK JP" if lang == "ja" else ("Noto Sans CJK KR" if lang == "ko" else "Montserrat")
     is_vert = height > width
-    sub_size = 64 if is_vert else 46
-    margin_v = 340 if is_vert else 95
-    hook_size = 54 if is_vert else 36
-    era_size = 34 if is_vert else 24
+    sub_size = 58 if is_vert else 42
+    # Bottom safe-zone: clears Shorts/Reels buttons on vertical, clean lower-third on horizontal
+    margin_v = 430 if is_vert else 82
+    hook_size = 44 if is_vert else 32
+    era_size = 28 if is_vert else 22
 
     header = f"""[Script Info]
 ScriptType: v4.00+
@@ -55,48 +81,52 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Karaoke,{font_name},{sub_size},&H0042B9F5,&H00FCFAF8,&H000D0705,&H96000000,-1,0,0,0,100,100,1,0,1,5,2,2,70,70,{margin_v},1
-Style: Hook,{font_name},{hook_size},&H00FCFAF8,&H00FCFAF8,&H000D0705,&HC80D0705,-1,0,0,0,100,100,2,0,3,14,0,8,60,60,{180 if is_vert else 42},1
-Style: Era,{font_name},{era_size},&H00EED322,&H00EED322,&H000D0705,&HB40D0705,-1,0,0,0,100,100,3,0,3,10,0,8,60,60,{285 if is_vert else 98},1
+Style: Karaoke,{font_name},{sub_size},&H0042B9F5,&H00FCFAF8,&H000D0705,&H88000000,-1,0,0,0,100,100,0.5,0,1,4.5,2.5,2,85,85,{margin_v},1
+Style: Hook,{font_name},{hook_size},&H00FCFAF8,&H00FCFAF8,&H000D0705,&H96000000,-1,0,0,0,100,100,1.5,0,1,4,2,8,90,90,295,1
+Style: Era,{font_name},{era_size},&H00EED322,&H00EED322,&H000D0705,&H96000000,-1,0,0,0,100,100,2.5,0,1,3,1.5,8,90,90,360,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = [header]
     total_dur = sum(s["duration"] for s in scenes)
-    # Top Hook Banner & Era Badge for the opening 4.5s
-    if hook_text:
+
+    # Opening subtle Hook/Era ONLY on vertical Shorts (kept brief, no bulky boxes, safe below top bar)
+    if is_vert and hook_text:
+        short_hook = " ".join(hook_text.strip().split()[:6])
         lines.append(
-            f"Dialogue: 2,0:00:00.00,{_fmt_ass_time(min(4.5, total_dur))},Hook,,0,0,0,,{_esc_ass(hook_text.upper() if lang not in ('ja', 'ko') else hook_text)}\n"
+            f"Dialogue: 2,0:00:00.00,{_fmt_ass_time(min(2.8, total_dur))},Hook,,0,0,0,,{{\\fad(180,350)}}{_esc_ass(short_hook.upper() if lang not in ('ja', 'ko') else short_hook)}\n"
         )
-    if era_badge:
+    if is_vert and era_badge:
         lines.append(
-            f"Dialogue: 2,0:00:00.00,{_fmt_ass_time(min(6.0, total_dur))},Era,,0,0,0,,{_esc_ass(era_badge)}\n"
+            f"Dialogue: 2,0:00:00.00,{_fmt_ass_time(min(3.2, total_dur))},Era,,0,0,0,,{{\\fad(180,400)}}{_esc_ass(era_badge)}\n"
         )
 
     cursor = 0.0
     for sc in scenes:
         dur = sc["duration"]
         text = (sc.get("narration") or "").strip()
-        words = text.split()
-        if not words and text:
-            words = [text]
-        chunks = _group_karaoke_chunks(words, max_words=4 if is_vert else 7)
+        if lang in ("ja", "ko"):
+            chunks = _chunk_cjk_text(text, max_chars=14 if is_vert else 22)
+        else:
+            words = text.split()
+            chunks = _group_karaoke_chunks(words, max_words=4 if is_vert else 7)
+
         if chunks:
             total_chars = max(1, sum(len(" ".join(c)) for c in chunks))
             t_local = cursor
             for c in chunks:
                 chunk_str = " ".join(c)
                 c_dur = dur * (len(chunk_str) / total_chars)
-                # Build karaoke \k tags in centiseconds
                 k_parts = []
                 w_total_chars = max(1, sum(len(w) for w in c))
                 for w in c:
                     cs = max(8, int(round(c_dur * 100 * (len(w) / w_total_chars))))
                     k_parts.append(f"{{\\k{cs}}}{_esc_ass(w)}")
                 kara_text = " ".join(k_parts)
+                # Explicit bottom-center alignment anchor ensures text stays firmly at bottom safe-zone
                 lines.append(
-                    f"Dialogue: 1,{_fmt_ass_time(t_local)},{_fmt_ass_time(t_local + c_dur)},Kara,,0,0,0,,{kara_text}\n"
+                    f"Dialogue: 1,{_fmt_ass_time(t_local)},{_fmt_ass_time(t_local + c_dur)},Karaoke,,0,0,0,,{{\\an2}}{kara_text}\n"
                 )
                 t_local += c_dur
         cursor += dur
@@ -107,9 +137,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 def _render_scene_clip(image_path: Path, duration: float, width: int, height: int, fps: int, out_mp4: Path, idx: int) -> Path:
-    """Render Ken Burns slow zoom/pan clip for a single scene."""
+    """Render smooth Ken Burns slow zoom/pan clip for a single scene."""
     frames = max(int(duration * fps), fps)
-    # Alternate subtle zoom-in and zoom-out
     if idx % 2 == 0:
         z_expr = "min(zoom+0.0005,1.10)"
     else:
@@ -125,7 +154,7 @@ def _render_scene_clip(image_path: Path, duration: float, width: int, height: in
         "-vf", vf,
         "-t", f"{duration:.3f}",
         "-r", str(fps),
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
         "-an", str(out_mp4),
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -140,7 +169,6 @@ def _concat_with_xfade(clips: List[Path], durations: List[float], xfade_dur: flo
         )
         return out_mp4
 
-    # For large long-form videos (>18 clips), use fast concat demuxer to keep RAM safe on GH runners
     if len(clips) > 18:
         list_file = out_mp4.parent / "clips_concat.txt"
         with open(list_file, "w", encoding="utf-8") as f:
@@ -170,7 +198,7 @@ def _concat_with_xfade(clips: List[Path], durations: List[float], xfade_dur: flo
         "ffmpeg", "-y", *inputs,
         "-filter_complex", ";".join(filters),
         "-map", "[vout]",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
         str(out_mp4),
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -204,7 +232,6 @@ def compose_video(
     xfade_dur = 0.35
 
     total_audio_dur = probe_duration(mixed_audio)
-    # If Short > 80s, apply light atempo to bring down cleanly to ~75s
     if video_format == "short" and total_audio_dur > 80.0:
         adjusted_audio = work_dir / "audio_atempo.wav"
         factor = total_audio_dur / 75.0
@@ -233,10 +260,10 @@ def compose_video(
     inputs = ["-i", str(raw_video), "-i", str(mixed_audio)]
     if WATERMARK_PATH.exists():
         inputs += ["-i", str(WATERMARK_PATH)]
-        wm_w = 110 if height > width else 92
+        wm_w = 96 if height > width else 82
         fc = (
             f"[0:v]subtitles='{ass_escaped}'[sub];"
-            f"[2:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.55[wm];"
+            f"[2:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.50[wm];"
             f"[sub][wm]overlay=W-w-36:36[vout]"
         )
     else:
@@ -247,7 +274,7 @@ def compose_video(
         "ffmpeg", "-y", *inputs,
         "-filter_complex", fc,
         "-map", "[vout]", "-map", "1:a",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-r", str(fps),
         "-shortest",

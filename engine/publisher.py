@@ -4,9 +4,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import requests
-from google.oauth2.credentials import Credentials
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
 
 from engine.config import (
     ENABLE_YOUTUBE_AUTO_COMMENT,
@@ -35,6 +32,9 @@ def _trim_tags(tags: List[str], max_tags: int = 20, max_total_chars: int = 500) 
 
 
 def build_youtube_client(lang: str):
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+
     cfg = get_channel_cfg(lang)
     client_id = get_env("YOUTUBE_CLIENT_ID")
     client_secret = get_env("YOUTUBE_CLIENT_SECRET")
@@ -61,6 +61,8 @@ def upload_to_youtube(
     publish_at_utc: datetime,
     is_short: bool = False,
 ) -> Dict[str, Any]:
+    from googleapiclient.http import MediaFileUpload
+
     cfg = get_channel_cfg(lang)
     yt = build_youtube_client(lang)
 

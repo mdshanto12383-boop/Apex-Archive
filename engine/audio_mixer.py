@@ -21,11 +21,11 @@ def build_mixed_audio(
     total_duration: float,
     work_dir: Path,
 ) -> Path:
-    """Strictly music-free audio mix:
-    - Concatenated narration voiceover
-    - Soft natural ambient SFX (wind/rain/ocean/space)
-    - Subtle scene-transition whoosh SFX
-    - Loudness normalized to -14 LUFS
+    """Clean, music-free studio documentary audio mix:
+    - Crisp voiceover (80Hz high-pass + gentle broadcast compression)
+    - Ultra-subtle, warm low-passed ambient bed (NO static/hiss noise!)
+    - Soft cinematic transition whoosh
+    - Normalized to -14 LUFS / -1.5 dBTP
     """
     work_dir.mkdir(parents=True, exist_ok=True)
     concat_list = work_dir / "voice_concat.txt"
@@ -47,27 +47,34 @@ def build_mixed_audio(
     whoosh_sfx = _pick_sfx("whoosh")
 
     inputs = ["-i", str(voice_merged)]
-    filter_parts = ["[0:a]volume=1.0[voice]"]
+    # Clean broadcast voice clarity chain (removes low rumble, levels dynamics)
+    filter_parts = [
+        "[0:a]highpass=f=80,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120:makeup=1.5,volume=1.0[voice]"
+    ]
     mix_labels = ["[voice]"]
     next_idx = 1
 
+    # Ultra-subtle warm ambient bed (~ -32 dB, low-passed below 300 Hz so ZERO hiss/noise)
     if ambient_sfx:
         inputs += ["-stream_loop", "-1", "-i", str(ambient_sfx)]
+        fade_out_st = max(0.0, total_duration - 1.8)
         filter_parts.append(
-            f"[{next_idx}:a]atrim=0:{total_duration:.2f},volume=0.11,afade=t=in:st=0:d=1.2,afade=t=out:st={max(0, total_duration - 1.5):.2f}:d=1.5[amb]"
+            f"[{next_idx}:a]atrim=0:{total_duration:.2f},"
+            f"lowpass=f=300,volume=0.025,"
+            f"afade=t=in:st=0:d=1.5,afade=t=out:st={fade_out_st:.2f}:d=1.8[amb]"
         )
         mix_labels.append("[amb]")
         next_idx += 1
 
+    # Soft, muted low-passed whoosh on scene transitions (gentle accent, never harsh)
     if whoosh_sfx and len(scene_durations) > 1:
-        # Place subtle whoosh at scene transitions (cap at 18 transitions for fast ffmpeg graphs)
         t_cursor = 0.0
         delays_ms: List[int] = []
         for dur in scene_durations[:-1]:
             t_cursor += dur
-            if t_cursor < total_duration - 0.5:
+            if t_cursor < total_duration - 0.6:
                 delays_ms.append(int(max(0, (t_cursor - 0.15) * 1000)))
-        delays_ms = delays_ms[:18]
+        delays_ms = delays_ms[:16]
         if delays_ms:
             inputs += ["-i", str(whoosh_sfx)]
             w_idx = next_idx
@@ -75,7 +82,9 @@ def build_mixed_audio(
             split_labels = [f"[ws{i}]" for i in range(len(delays_ms))]
             filter_parts.append(f"[{w_idx}:a]asplit={len(delays_ms)}{''.join(split_labels)}")
             for i, d_ms in enumerate(delays_ms):
-                filter_parts.append(f"[ws{i}]volume=0.18,adelay={d_ms}|{d_ms}[wd{i}]")
+                filter_parts.append(
+                    f"[ws{i}]lowpass=f=900,volume=0.045,adelay={d_ms}|{d_ms}[wd{i}]"
+                )
                 mix_labels.append(f"[wd{i}]")
 
     mix_count = len(mix_labels)
