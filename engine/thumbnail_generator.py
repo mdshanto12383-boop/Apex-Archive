@@ -83,8 +83,14 @@ def _cover_resize(img: Image.Image, target_w: int, target_h: int) -> Image.Image
     return img.crop((left, top, left + target_w, top + target_h))
 
 
-def _ensure_unique_headline(headline: str, recent_headlines: set) -> str:
-    clean = " ".join(headline.strip().split()[:4])
+def _ensure_unique_headline(headline: str, recent_headlines: set, lang: str = "en") -> str:
+    if lang in ("ja", "ko"):
+        clean = headline.strip().replace("\n", "")[:10]
+    else:
+        words = headline.strip().split()[:4]
+        clean = " ".join(words)
+        if len(clean) > 26:
+            clean = clean[:26].rsplit(" ", 1)[0].strip() or clean[:26]
     if clean.lower() not in recent_headlines:
         return clean
     return f"{clean}?" if not clean.endswith("?") else clean
@@ -107,14 +113,17 @@ def generate_thumbnail(
     recent_prompts = {r.get("prompt", "").lower() for r in recent}
     recent_headlines = {r.get("headline", "").lower() for r in recent}
 
-    bg_prompt = prompt
-    if bg_prompt.lower() in recent_prompts:
-        bg_prompt = f"{bg_prompt}, dramatic alternate camera angle, deep cosmic gold rim light"
+    bg_prompt = (
+        f"{prompt}, single bold focal subject, strong figure-ground separation, "
+        "uncluttered dark obsidian background, dramatic golden-cyan rim lighting, mobile-first clarity"
+    )
+    if prompt.lower() in recent_prompts:
+        bg_prompt = f"{bg_prompt}, dramatic alternate camera angle, high-contrast volumetric backlight"
 
     bg_path = out_path.parent / f"thumb_bg_{lang}.jpg"
     chosen_hash = ""
     for attempt in range(2):
-        mod_prompt = bg_prompt if attempt == 0 else f"{bg_prompt}, unique volumetric lighting variation {attempt}"
+        mod_prompt = bg_prompt if attempt == 0 else f"{bg_prompt}, unique lighting variation {attempt}"
         if generate_flux_image(mod_prompt, bg_path, steps=4):
             h = image_hash(bg_path)
             if h not in recent_hashes:
@@ -133,26 +142,26 @@ def generate_thumbnail(
 
     img = Image.open(bg_path).convert("RGB")
     img = _cover_resize(img, THUMB_W, THUMB_H)
-    img = ImageEnhance.Contrast(img).enhance(1.18)
-    img = ImageEnhance.Color(img).enhance(1.12)
+    img = ImageEnhance.Contrast(img).enhance(1.24)
+    img = ImageEnhance.Color(img).enhance(1.16)
 
-    # Dark cinematic center vignette so text pops effortlessly
+    # Strong figure-ground separation & mobile-legible dark center band
     overlay = Image.new("RGBA", (THUMB_W, THUMB_H), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
-    od.rectangle((0, 0, THUMB_W, THUMB_H), fill=(5, 7, 13, 95))
-    od.rectangle((0, 320, THUMB_W, 780), fill=(5, 7, 13, 135))
-    # Subtle gold accent bar above/below safe zone
-    od.rectangle((CENTER_X - 180, 305, CENTER_X + 180, 313), fill=(230, 193, 116, 230))
-    od.rectangle((CENTER_X - 180, 790, CENTER_X + 180, 798), fill=(34, 211, 238, 210))
+    od.rectangle((0, 0, THUMB_W, THUMB_H), fill=(5, 7, 13, 105))
+    od.rectangle((0, 290, THUMB_W, 810), fill=(5, 7, 13, 155))
+    # Subtle gold top & cyan bottom focal accent bars inside safe zone
+    od.rectangle((CENTER_X - 200, 275, CENTER_X + 200, 285), fill=(230, 193, 116, 240))
+    od.rectangle((CENTER_X - 200, 818, CENTER_X + 200, 828), fill=(34, 211, 238, 225))
     img = Image.alpha_composite(img.convert("RGBA"), overlay)
 
     draw = ImageDraw.Draw(img)
-    final_headline = _ensure_unique_headline(headline, recent_headlines)
+    final_headline = _ensure_unique_headline(headline, recent_headlines, lang=lang)
     if lang not in ("ja", "ko"):
         final_headline = final_headline.upper()
 
-    font_size = 132
-    while font_size >= 64:
+    font_size = 144
+    while font_size >= 68:
         font = _pick_font(lang, font_size)
         lines = _wrap_headline(draw, final_headline, font, SAFE_ZONE_W)
         max_line_w = max((draw.textbbox((0, 0), ln, font=font)[2] - draw.textbbox((0, 0), ln, font=font)[0]) for ln in lines)
@@ -160,7 +169,7 @@ def generate_thumbnail(
             break
         font_size -= 8
 
-    line_h = int(font_size * 1.16)
+    line_h = int(font_size * 1.15)
     total_h = line_h * len(lines)
     y = (THUMB_H - total_h) // 2 - 6
 
@@ -168,11 +177,9 @@ def generate_thumbnail(
         bbox = draw.textbbox((0, 0), ln, font=font)
         tw = bbox[2] - bbox[0]
         x = CENTER_X - tw // 2
-        # Drop shadow
-        draw.text((x + 5, y + 6), ln, font=font, fill=(0, 0, 0, 220))
-        # Alternate white & brushed gold for crisp focal hierarchy
+        draw.text((x + 6, y + 8), ln, font=font, fill=(0, 0, 0, 235))
         color = (245, 185, 66, 255) if i == len(lines) - 1 else (248, 250, 252, 255)
-        draw.text((x, y), ln, font=font, fill=color, stroke_width=4, stroke_fill=(5, 7, 13, 255))
+        draw.text((x, y), ln, font=font, fill=color, stroke_width=6, stroke_fill=(5, 7, 13, 255))
         y += line_h
 
     out_path.parent.mkdir(parents=True, exist_ok=True)

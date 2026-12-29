@@ -129,6 +129,7 @@ def run_batch(
                     loc.get("title", topic["topic_title"]),
                     loc.get("fb_summary", loc.get("description", "")[:220]),
                     loc.get("hashtags", []),
+                    lang=lang,
                 )
 
                 thumb_meta = generate_thumbnail(

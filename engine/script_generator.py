@@ -76,38 +76,72 @@ def sanitize_youtube_text(text: str, max_len: int) -> str:
     return cleaned[:max_len]
 
 
-def dedupe_hashtags(tags: List[str], limit: int = 5) -> List[str]:
+SPAM_HASHTAGS = {
+    "#shorts", "#short", "#reels", "#reel", "#viral", "#viralvideo", "#fyp",
+    "#foryou", "#foryoupage", "#trending", "#explore", "#explorepage",
+    "#subscribe", "#follow", "#like", "#share", "#mustwatch", "#watchnow",
+}
+
+REGION_GUIDANCE: Dict[str, str] = {
+    "en": "US/Global documentary English — sharp, concrete, National Geographic/Netflix tone.",
+    "es": "Neutral Latin American/Mexican Spanish (MX) — natural phrasing, zero literal anglicisms.",
+    "de": "Standard German (DE) — crisp, authoritative ZDF/ARTE-style documentary phrasing.",
+    "fr": "Standard French (FR) — refined, cinematic Arte/science-documentary phrasing.",
+    "pt": "Brazilian Portuguese (BR) — natural, engaging documentary phrasing.",
+    "ja": "Natural Japanese (JP) — polite yet gripping NHK/documentary mystery tone, concise Kanji/Kana.",
+    "ko": "Natural South Korean (KR) — punchy, high-retention documentary tone (자연스러운 존댓말/다큐 어조).",
+}
+
+REGIONAL_FALLBACK_HASHTAGS: Dict[str, List[str]] = {
+    "en": ["#ApexArchive", "#CosmicAnomalies", "#ForbiddenScience", "#LostEngineering", "#Unexplained"],
+    "es": ["#ApexArchive", "#CienciaProhibida", "#AnomaliasCosmicas", "#IngenieriaPerdida", "#Misterios"],
+    "de": ["#ApexArchive", "#VerboteneWissenschaft", "#KosmischeAnomalien", "#VergesseneTechnik", "#Geheimnisse"],
+    "fr": ["#ApexArchive", "#ScienceInterdite", "#AnomaliesCosmiques", "#IngenieriePerdue", "#Mysteres"],
+    "pt": ["#ApexArchive", "#CienciaProibida", "#AnomaliasCosmicas", "#EngenhariaPerdida", "#Misterios"],
+    "ja": ["#ApexArchive", "#禁断の科学", "#宇宙ミステリー", "#失われた古代技術", "#未解明現象"],
+    "ko": ["#ApexArchive", "#금지된과학", "#우주미스터리", "#사라진고대공학", "#미해결사건"],
+}
+
+
+def dedupe_hashtags(tags: List[str], limit: int = 5, lang: str = "en") -> List[str]:
     seen = set()
     out: List[str] = []
     for t in tags:
-        clean = re.sub(r"\s+", "", t.strip())
+        clean = re.sub(r"[^\w\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af#]", "", t.strip())
         if not clean:
             continue
         if not clean.startswith("#"):
             clean = "#" + clean
-        if clean.lower() == "#shorts":
-            continue
         key = _strip_accent(clean)
-        if key not in seen:
-            seen.add(key)
-            out.append(clean)
+        if len(clean) < 3 or key in SPAM_HASHTAGS or key in seen:
+            continue
+        seen.add(key)
+        out.append(clean)
         if len(out) >= limit:
             break
-    return out
+    fallbacks = REGIONAL_FALLBACK_HASHTAGS.get(lang, REGIONAL_FALLBACK_HASHTAGS["en"])
+    for fb in fallbacks:
+        if len(out) >= 3:
+            break
+        key = _strip_accent(fb)
+        if key not in seen:
+            seen.add(key)
+            out.append(fb)
+    return out[:limit]
 
 
-def format_fb_caption(title: str, summary_para: str, hashtags: List[str]) -> str:
-    """Strictly 3 parts: 1-line title (no #) + 2-3 line short paragraph + 4-5 unique hashtags."""
+def format_fb_caption(title: str, summary_para: str, hashtags: List[str], lang: str = "en") -> str:
+    """Strictly 3 parts: 1-line title (no #) + 2-3 line short paragraph + 3-5 unique native hashtags."""
     clean_title = re.sub(r"#\S+", "", title).replace("\n", " ").strip()
     clean_para = " ".join(summary_para.strip().split())
-    tags = dedupe_hashtags(hashtags, limit=5)
-    while len(tags) < 4:
-        for fallback in ["#ApexArchive", "#CosmicAnomaly", "#ForbiddenScience", "#AncientMystery", "#Unexplained"]:
-            if _strip_accent(fallback) not in {_strip_accent(x) for x in tags}:
-                tags.append(fallback)
-            if len(tags) >= 4:
-                break
-    return f"{clean_title}\n\n{clean_para}\n\n{' '.join(tags)}"
+    tags = dedupe_hashtags(hashtags, limit=5, lang=lang)
+    fallbacks = REGIONAL_FALLBACK_HASHTAGS.get(lang, REGIONAL_FALLBACK_HASHTAGS["en"])
+    for fb in fallbacks:
+        if len(tags) >= 4:
+            break
+        if _strip_accent(fb) not in {_strip_accent(x) for x in tags}:
+            tags.append(fb)
+    return f"{clean_title}\n\n{clean_para}\n\n{' '.join(tags[:5])}"
 
 
 def pick_unique_topic(used_keys: List[str], fmt: str, forced_topic: Optional[str] = None) -> Dict[str, str]:
@@ -150,26 +184,30 @@ Topic: "{topic['topic_title']}"
 Era badge: "{topic['era_badge']}"
 Target length: {spec['min_words']}–{spec['max_words']} words (~55 seconds at natural pace).
 Exact scenes: {spec['scene_count']} visual scenes.
-Rules:
-- Open with an irresistible 1-sentence hook (first 3 seconds).
-- Zero fluff, tight sentences, rising tension, thought-provoking ending.
-- Evidence-aware framing ("documented", "researchers debate", "unexplained").
+CRITICAL HOOK & RETENTION RULES:
+- Scene 0 (FIRST 2–3 SECONDS): Open IMMEDIATELY with a sharp curiosity gap, startling contrast, or concrete documented claim. Max 12–16 crisp words.
+- STRICTLY BANNED openings: NO greetings ("Hey", "Welcome"), NO meta intros ("In this video", "Today we'll explore"), NO slow throat-clearing.
+- Zero fluff, tight sentences, rising tension, thought-provoking closing line.
+- Evidence-aware framing ("documented anomaly", "researchers debate", "unresolved").
+- On-screen text caps: "hook_text" max 4–5 words (<=28 chars), "thumbnail_headline" STRICT max 2–4 bold words (<=24 chars).
+- Hashtags: 3–5 specific topic/niche hashtags only (NO #viral, #fyp, #shorts, #reels, #trending).
+- "thumbnail_prompt": ONE bold focal subject in the center/foreground, strong figure-ground separation, dramatic rim lighting, uncluttered dark obsidian background, NO text, NO logos, NO watermarks, NO borders.
 - Each scene needs a vivid cinematic dark-documentary image prompt (NO text, NO logos, NO watermarks, NO borders).
 
 Return STRICT JSON:
 {{
   "title": "Curiosity-driven YouTube title (max 70 chars)",
-  "hook_text": "Top banner hook text (4-7 bold words)",
+  "hook_text": "Concise hook (max 5 bold words, <=28 chars)",
   "description": "Engaging 2-paragraph YouTube description",
   "fb_summary": "2-3 sentence intriguing summary paragraph for Facebook",
   "tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8"],
-  "hashtags": ["#Tag1", "#Tag2", "#Tag3", "#Tag4", "#Tag5"],
+  "hashtags": ["#SpecificTag1", "#SpecificTag2", "#SpecificTag3", "#SpecificTag4"],
   "thumbnail_headline": "2-4 BOLD WORDS",
-  "thumbnail_prompt": "Cinematic dark obsidian cosmic documentary thumbnail art, no text, no logos",
+  "thumbnail_prompt": "Single bold focal subject, strong figure-ground contrast, dark obsidian cosmic rim lighting, no text, no logos",
   "first_comment": "Intriguing discussion question with ZERO URLs",
   "scenes": [
     {{
-      "narration": "Spoken line for this scene",
+      "narration": "Spoken line for this scene (scene 0 = instant 2-3s hook!)",
       "visual_prompt": "Detailed Flux image prompt, dark moody cinematic documentary, no text, no watermark",
       "stock_query": "short 2-3 word Pixabay fallback query"
     }}
@@ -179,9 +217,15 @@ Return STRICT JSON:
 
 
 def _expand_chapter(topic_title: str, chapter_title: str, chapter_num: int, total_chapters: int, target_words: int, scene_count: int) -> List[Dict[str, str]]:
+    hook_rule = (
+        "\n- CRITICAL FIRST 2–3s HOOK: Scene 0 MUST open instantly with a sharp curiosity gap, visual contrast, or concrete documented claim. "
+        "NO greetings, NO 'welcome back', NO 'in this documentary we will explore'."
+        if chapter_num == 1
+        else ""
+    )
     prompt = f"""Write Chapter {chapter_num} of {total_chapters} for the Apex Archive documentary "{topic_title}".
 Chapter title: "{chapter_title}"
-Target spoken narration words for this chapter: {target_words} words (be rich, specific, atmospheric, evidence-grounded, zero filler).
+Target spoken narration words for this chapter: {target_words} words (be rich, specific, atmospheric, evidence-grounded, zero filler).{hook_rule}
 Split into EXACTLY {scene_count} scenes.
 Each scene has:
 - "narration": engaging spoken narration
@@ -204,17 +248,22 @@ def _generate_english_long(topic: Dict[str, str], fmt: str) -> Dict[str, Any]:
     outline_prompt = f"""Plan a {num_chapters}-chapter Apex Archive documentary outline for:
 Topic: "{topic['topic_title']}"
 Format: {fmt} ({spec['min_words']}-{spec['max_words']} words total).
+Rules:
+- "hook_text": concise <=5 words (<=28 chars), strong curiosity gap.
+- "thumbnail_headline": STRICT max 2–4 bold words (<=24 chars).
+- "thumbnail_prompt": ONE bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic gold/cyan rim light, NO text, NO logos.
+- "hashtags": 3–5 specific niche/topic hashtags (NO #viral, #fyp, #shorts, #reels, #trending).
 
 Return STRICT JSON:
 {{
   "title": "Compelling YouTube documentary title (max 85 chars)",
-  "hook_text": "Short dramatic hook (4-7 words)",
+  "hook_text": "Short dramatic hook (<=5 words)",
   "description": "Rich 2-3 paragraph YouTube description",
   "fb_summary": "Short 2-3 sentence summary paragraph for Facebook",
   "tags": ["10-15 relevant tags"],
-  "hashtags": ["#Tag1", "#Tag2", "#Tag3", "#Tag4", "#Tag5"],
+  "hashtags": ["#SpecificTag1", "#SpecificTag2", "#SpecificTag3", "#SpecificTag4"],
   "thumbnail_headline": "2-4 BOLD WORDS",
-  "thumbnail_prompt": "Ultra-cinematic dark cosmic/ancient mystery widescreen thumbnail art, no text, no logos",
+  "thumbnail_prompt": "Single bold focal subject, strong figure-ground contrast, dark obsidian cosmic rim lighting, no text, no logos",
   "first_comment": "Thought-provoking question for viewers, ZERO URLs",
   "chapters": ["Chapter 1 Title", "Chapter 2 Title", ...]
 }}"""
@@ -262,14 +311,23 @@ def generate_english_master(topic: Dict[str, str], fmt: str) -> Dict[str, Any]:
 
 
 def localize_script(master: Dict[str, Any], lang: str, lang_name: str) -> Dict[str, Any]:
-    """Localize metadata + scenes (in batches of 12 scenes) into target language."""
+    """Localize metadata + scenes (in batches of 12 scenes) natively for target country/region."""
     if lang == "en":
         out = dict(master)
         out["language"] = "en"
+        out["hashtags"] = dedupe_hashtags(out.get("hashtags", []), limit=5, lang="en")
         return out
 
-    meta_prompt = f"""Translate and culturally adapt this Apex Archive video metadata into natural, native documentary {lang_name} ({lang}).
-Keep URLs out of first_comment. Keep thumbnail_headline 2-4 punchy uppercase/bold words.
+    region_note = REGION_GUIDANCE.get(lang, f"Natural native {lang_name}.")
+    meta_prompt = f"""Adapt this Apex Archive documentary metadata NATIVELY for {lang_name} ({lang}).
+Regional style: {region_note}
+Rules:
+- Use natural, high-retention native phrasing (do NOT translate word-for-word).
+- "hashtags": 3–5 relevant native-language hashtags in {lang_name} ONLY (NO generic spam tags like #viral #fyp #shorts #reels #trending, NO mismatched foreign-language hashtags).
+- "hook_text": concise <=5 words (<=28 chars Latin / <=12 chars CJK).
+- "era_badge": concise <=24 chars.
+- "thumbnail_headline": STRICT max 2–4 punchy words in {lang_name} (<=24 chars Latin / <=10 chars CJK).
+- Keep URLs completely out of "first_comment".
 Source JSON:
 {json.dumps({
     "title": master.get("title", ""),
@@ -285,6 +343,7 @@ Source JSON:
 
 Return STRICT JSON with the exact same keys."""
     loc_meta = _extract_json(_call_gemini(meta_prompt, max_tokens=2048, json_mode=True))
+    loc_meta["hashtags"] = dedupe_hashtags(loc_meta.get("hashtags", []), limit=5, lang=lang)
 
     # Batched 12-scene localization
     src_scenes = master.get("scenes", [])

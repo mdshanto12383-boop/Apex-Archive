@@ -18,6 +18,20 @@ def _esc_ass(text: str) -> str:
     return text.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
 
 
+def _clamp_overlay_text(text: str, max_chars: int, max_words: int, lang: str) -> str:
+    """Enforce strict safe-zone character and word limits for burned-in overlay headers."""
+    clean = " ".join((text or "").strip().split())
+    if not clean:
+        return ""
+    if lang in ("ja", "ko"):
+        return clean[:max_chars]
+    words = clean.split()[:max_words]
+    out = " ".join(words)
+    if len(out) > max_chars:
+        out = out[:max_chars].rsplit(" ", 1)[0].strip() or out[:max_chars]
+    return out
+
+
 def _chunk_cjk_text(text: str, max_chars: int = 14) -> List[List[str]]:
     """Split Japanese/Korean sentences without spaces into clean compact chunks."""
     clean = text.replace(" ", "")
@@ -91,16 +105,29 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines = [header]
     total_dur = sum(s["duration"] for s in scenes)
 
-    # Opening subtle Hook/Era ONLY on vertical Shorts (kept brief, no bulky boxes, safe below top bar)
+    # Opening subtle Hook/Era ONLY on vertical Shorts (strict char caps, no bulky boxes, safe below top bar)
     if is_vert and hook_text:
-        short_hook = " ".join(hook_text.strip().split()[:6])
-        lines.append(
-            f"Dialogue: 2,0:00:00.00,{_fmt_ass_time(min(2.8, total_dur))},Hook,,0,0,0,,{{\\fad(180,350)}}{_esc_ass(short_hook.upper() if lang not in ('ja', 'ko') else short_hook)}\n"
+        short_hook = _clamp_overlay_text(
+            hook_text,
+            max_chars=12 if lang in ("ja", "ko") else 28,
+            max_words=5,
+            lang=lang,
         )
+        if short_hook:
+            lines.append(
+                f"Dialogue: 2,0:00:00.00,{_fmt_ass_time(min(2.8, total_dur))},Hook,,0,0,0,,{{\\fad(180,350)}}{_esc_ass(short_hook.upper() if lang not in ('ja', 'ko') else short_hook)}\n"
+            )
     if is_vert and era_badge:
-        lines.append(
-            f"Dialogue: 2,0:00:00.00,{_fmt_ass_time(min(3.2, total_dur))},Era,,0,0,0,,{{\\fad(180,400)}}{_esc_ass(era_badge)}\n"
+        short_era = _clamp_overlay_text(
+            era_badge,
+            max_chars=14 if lang in ("ja", "ko") else 24,
+            max_words=4,
+            lang=lang,
         )
+        if short_era:
+            lines.append(
+                f"Dialogue: 2,0:00:00.00,{_fmt_ass_time(min(3.2, total_dur))},Era,,0,0,0,,{{\\fad(180,400)}}{_esc_ass(short_era)}\n"
+            )
 
     cursor = 0.0
     for sc in scenes:
