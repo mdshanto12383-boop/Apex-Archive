@@ -1916,6 +1916,22 @@
       "status": "ok",
       "message": "2003287627696751_1742557660819761",
       "created_at": "2026-12-30T07:02:37.198716+00:00"
+    },
+    {
+      "video_id": "818eea4f-d20e-4382-b251-7c817d57782d",
+      "platform": "comment",
+      "language": "ja",
+      "status": "ok",
+      "message": "1496622998628164_1184979527230958",
+      "created_at": "2026-12-30T11:03:01.670611+00:00"
+    },
+    {
+      "video_id": "51abf463-e7e4-48d8-af9f-bf03774c64ef",
+      "platform": "comment",
+      "language": "ko",
+      "status": "ok",
+      "message": "1192743356459610_1016872134449842",
+      "created_at": "2026-12-30T11:03:05.613696+00:00"
     }
   ]
 }
