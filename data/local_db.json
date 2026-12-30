@@ -1105,14 +1105,17 @@
       "thumbnail_headline": "不可能の反響",
       "id": "6be29b13-62e7-4ee4-aeca-6e705cd6126f",
       "created_at": "2026-12-30T01:46:43.538470+00:00",
-      "updated_at": "2026-12-30T01:46:53.798753+00:00",
+      "updated_at": "2026-12-30T06:02:41.214014+00:00",
       "youtube_video_id": "2Yd4LflSLw8",
       "youtube_url": "https://youtube.com/shorts/2Yd4LflSLw8",
       "youtube_status": "scheduled",
       "facebook_video_id": "3019133691783302",
       "facebook_post_id": "122094308415613442",
       "facebook_url": "https://www.facebook.com/reel/3019133691783302",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "3019133691783302_1488244589532807",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T06:02:41.213994+00:00"
     },
     {
       "topic_key": "the-1991-submarine-anomaly-that-defied-acoustic-physics-99fc89b7",
@@ -1143,14 +1146,17 @@
       "thumbnail_headline": "정체불명의 심해 메",
       "id": "38c88468-15d4-4d9e-ab5e-d83e2cbf9577",
       "created_at": "2026-12-30T01:49:13.849177+00:00",
-      "updated_at": "2026-12-30T01:49:24.337316+00:00",
+      "updated_at": "2026-12-30T06:02:45.458578+00:00",
       "youtube_video_id": "1_ZFXFuJkG0",
       "youtube_url": "https://youtube.com/shorts/1_ZFXFuJkG0",
       "youtube_status": "scheduled",
       "facebook_video_id": "42219578650974163",
       "facebook_post_id": "122098485933605742",
       "facebook_url": "https://www.facebook.com/reel/42219578650974163",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "42219578650974163_2616610295503010",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T06:02:45.458553+00:00"
     }
   ],
   "used_topics": [
@@ -1801,6 +1807,22 @@
       "status": "ok",
       "message": "https://www.facebook.com/reel/42219578650974163",
       "created_at": "2026-12-30T01:49:24.496860+00:00"
+    },
+    {
+      "video_id": "6be29b13-62e7-4ee4-aeca-6e705cd6126f",
+      "platform": "comment",
+      "language": "ja",
+      "status": "ok",
+      "message": "3019133691783302_1488244589532807",
+      "created_at": "2026-12-30T06:02:42.028713+00:00"
+    },
+    {
+      "video_id": "38c88468-15d4-4d9e-ab5e-d83e2cbf9577",
+      "platform": "comment",
+      "language": "ko",
+      "status": "ok",
+      "message": "42219578650974163_2616610295503010",
+      "created_at": "2026-12-30T06:02:45.746519+00:00"
     }
   ]
 }
