@@ -669,14 +669,17 @@
       "thumbnail_headline": "REACTOR ANTIGUO",
       "id": "76010a10-73fe-48aa-8330-cb5fdc32719c",
       "created_at": "2026-12-29T20:38:44.860933+00:00",
-      "updated_at": "2026-12-29T20:39:01.186565+00:00",
+      "updated_at": "2026-12-30T00:32:52.342561+00:00",
       "youtube_video_id": "H6GYR1uaMD4",
       "youtube_url": "https://youtube.com/shorts/H6GYR1uaMD4",
       "youtube_status": "scheduled",
       "facebook_video_id": "1115426824853278",
       "facebook_post_id": "122101436091602295",
       "facebook_url": "https://www.facebook.com/reel/1115426824853278",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1115426824853278_1538008625140589",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T00:32:52.342551+00:00"
     },
     {
       "topic_key": "the-2-billion-year-old-nuclear-reactor-in-gabon-a3e4a16a",
@@ -707,14 +710,17 @@
       "thumbnail_headline": "UR-REAKTOR",
       "id": "a39824aa-9854-407f-968d-e223e729e670",
       "created_at": "2026-12-29T20:41:53.728766+00:00",
-      "updated_at": "2026-12-29T20:42:05.307773+00:00",
+      "updated_at": "2026-12-30T00:32:55.905781+00:00",
       "youtube_video_id": "HzNQFSbu72k",
       "youtube_url": "https://youtube.com/shorts/HzNQFSbu72k",
       "youtube_status": "scheduled",
       "facebook_video_id": "30052105384383436",
       "facebook_post_id": "122095748919610383",
       "facebook_url": "https://www.facebook.com/reel/30052105384383436",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "30052105384383436_1195939619487354",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T00:32:55.905765+00:00"
     },
     {
       "topic_key": "the-2-billion-year-old-nuclear-reactor-in-gabon-a3e4a16a",
@@ -745,14 +751,17 @@
       "thumbnail_headline": "RÉACTEUR ANTIQUE",
       "id": "ddc24a48-ca4c-4427-8abb-24a98242f58a",
       "created_at": "2026-12-29T20:44:59.477634+00:00",
-      "updated_at": "2026-12-29T20:45:11.202215+00:00",
+      "updated_at": "2026-12-30T00:32:58.794809+00:00",
       "youtube_video_id": "cpKKwQxUIss",
       "youtube_url": "https://youtube.com/shorts/cpKKwQxUIss",
       "youtube_status": "scheduled",
       "facebook_video_id": "2510402863131146",
       "facebook_post_id": "122100458787604258",
       "facebook_url": "https://www.facebook.com/reel/2510402863131146",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "2510402863131146_1162335149930808",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T00:32:58.794798+00:00"
     },
     {
       "topic_key": "the-2-billion-year-old-nuclear-reactor-in-gabon-a3e4a16a",
@@ -824,14 +833,17 @@
       "thumbnail_headline": "太古の原子炉",
       "id": "9d3e80dc-9c47-48e0-9ecc-259879c9209d",
       "created_at": "2026-12-29T20:53:28.580224+00:00",
-      "updated_at": "2026-12-29T20:53:45.550195+00:00",
+      "updated_at": "2026-12-30T00:33:01.303092+00:00",
       "youtube_video_id": "zrQzdlOYjKc",
       "youtube_url": "https://youtube.com/shorts/zrQzdlOYjKc",
       "youtube_status": "scheduled",
       "facebook_video_id": "1184014360769794",
       "facebook_post_id": "122094167265613442",
       "facebook_url": "https://www.facebook.com/reel/1184014360769794",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1184014360769794_2240694153472104",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T00:33:01.303081+00:00"
     },
     {
       "topic_key": "the-2-billion-year-old-nuclear-reactor-in-gabon-a3e4a16a",
@@ -862,14 +874,17 @@
       "thumbnail_headline": "고대의 원자로",
       "id": "2a0eb097-a022-4488-96a9-0301274a741d",
       "created_at": "2026-12-29T20:56:42.531186+00:00",
-      "updated_at": "2026-12-29T20:56:58.951206+00:00",
+      "updated_at": "2026-12-30T00:33:03.737885+00:00",
       "youtube_video_id": "jy_vukXUjKM",
       "youtube_url": "https://youtube.com/shorts/jy_vukXUjKM",
       "youtube_status": "scheduled",
       "facebook_video_id": "1836577424225885",
       "facebook_post_id": "122098341687605742",
       "facebook_url": "https://www.facebook.com/reel/1836577424225885",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1836577424225885_2667700520346463",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T00:33:03.737875+00:00"
     }
   ],
   "used_topics": [
@@ -1362,6 +1377,46 @@
       "status": "ok",
       "message": "2242512683013073_1928028451975337",
       "created_at": "2026-12-29T22:02:41.518862+00:00"
+    },
+    {
+      "video_id": "76010a10-73fe-48aa-8330-cb5fdc32719c",
+      "platform": "comment",
+      "language": "es",
+      "status": "ok",
+      "message": "1115426824853278_1538008625140589",
+      "created_at": "2026-12-30T00:32:52.989430+00:00"
+    },
+    {
+      "video_id": "a39824aa-9854-407f-968d-e223e729e670",
+      "platform": "comment",
+      "language": "de",
+      "status": "ok",
+      "message": "30052105384383436_1195939619487354",
+      "created_at": "2026-12-30T00:32:56.510983+00:00"
+    },
+    {
+      "video_id": "ddc24a48-ca4c-4427-8abb-24a98242f58a",
+      "platform": "comment",
+      "language": "fr",
+      "status": "ok",
+      "message": "2510402863131146_1162335149930808",
+      "created_at": "2026-12-30T00:32:59.407171+00:00"
+    },
+    {
+      "video_id": "9d3e80dc-9c47-48e0-9ecc-259879c9209d",
+      "platform": "comment",
+      "language": "ja",
+      "status": "ok",
+      "message": "1184014360769794_2240694153472104",
+      "created_at": "2026-12-30T00:33:01.516188+00:00"
+    },
+    {
+      "video_id": "2a0eb097-a022-4488-96a9-0301274a741d",
+      "platform": "comment",
+      "language": "ko",
+      "status": "ok",
+      "message": "1836577424225885_2667700520346463",
+      "created_at": "2026-12-30T00:33:04.345445+00:00"
     }
   ]
 }
