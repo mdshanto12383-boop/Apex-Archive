@@ -62,7 +62,8 @@ def _call_gemini_json(prompt: str, max_tokens: int = 8192, temperature: float = 
     last_err = None
     for attempt in range(3):
         try:
-            raw = _call_gemini(prompt, max_tokens=max_tokens, temperature=temperature, json_mode=True)
+            temp = max(0.35, temperature - (0.15 * attempt))
+            raw = _call_gemini(prompt, max_tokens=max_tokens, temperature=temp, json_mode=True)
             return _extract_json(raw)
         except Exception as exc:
             last_err = exc
@@ -75,13 +76,25 @@ def _extract_json(raw: str) -> Any:
     if cleaned.startswith("```"):
         cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
         cleaned = re.sub(r"\s*```$", "", cleaned)
-    try:
-        return json.loads(cleaned)
-    except Exception:
-        m = re.search(r"(\{[\s\S]*\}|\[[\s\S]*\])", cleaned)
-        if m:
-            return json.loads(m.group(1))
-        raise
+    candidates = [cleaned]
+    m = re.search(r"(\{[\s\S]*\}|\[[\s\S]*\])", cleaned)
+    if m and m.group(1) != cleaned:
+        candidates.append(m.group(1))
+    last_err: Optional[Exception] = None
+    for cand in candidates:
+        # Try direct parse with strict=False (tolerates raw control chars in long prose)
+        try:
+            return json.loads(cand, strict=False)
+        except Exception as exc:
+            last_err = exc
+        # Lightweight repair: trailing commas & missing commas between adjacent objects
+        repaired = re.sub(r",\s*([\]}])", r"\1", cand)
+        repaired = re.sub(r"\}\s*\{", "},{", repaired)
+        try:
+            return json.loads(repaired, strict=False)
+        except Exception as exc:
+            last_err = exc
+    raise last_err if last_err else ValueError("Failed to parse Gemini JSON")
 
 
 def sanitize_youtube_text(text: str, max_len: int) -> str:
@@ -180,7 +193,7 @@ Return STRICT JSON:
   "era_badge": "Short year/era badge e.g. '1977 • DEEP SPACE' or '9600 BCE • ANATOLIA'",
   "sfx_mood": "one of: space, wind, ocean, rain"
 }}"""
-    data = _extract_json(_call_gemini(prompt, max_tokens=512, json_mode=True))
+    data = _call_gemini_json(prompt, max_tokens=1024, temperature=0.85)
     title = str(data.get("topic_title", "The Wow! Signal Anomaly")).strip()
     return {
         "topic_key": _normalize_topic_key(title),
@@ -226,7 +239,7 @@ Return STRICT JSON:
     }}
   ]
 }}"""
-    return _extract_json(_call_gemini(prompt, max_tokens=4096, json_mode=True))
+    return _call_gemini_json(prompt, max_tokens=8192, temperature=0.8)
 
 
 def _expand_chapter(topic_title: str, chapter_title: str, chapter_num: int, total_chapters: int, target_words: int, scene_count: int) -> List[Dict[str, str]]:
@@ -246,7 +259,17 @@ Each scene has:
 - "stock_query": 2-3 word Pixabay query
 
 Return STRICT JSON array of {scene_count} scene objects."""
-    data = _extract_json(_call_gemini(prompt, max_tokens=8192, json_mode=True))
+    try:
+        data = _call_gemini_json(prompt, max_tokens=12288, temperature=0.75)
+    except Exception:
+        # Automatic half-chapter fallback so a long deep_dive never crashes on a single large JSON array
+        if scene_count >= 2:
+            half_s = max(1, scene_count // 2)
+            half_w = max(80, target_words // 2)
+            p1 = _expand_chapter(topic_title, f"{chapter_title} (Part A)", chapter_num, total_chapters, half_w, half_s)
+            p2 = _expand_chapter(topic_title, f"{chapter_title} (Part B)", chapter_num, total_chapters, target_words - half_w, scene_count - half_s)
+            return p1 + p2
+        raise
     if isinstance(data, dict) and "scenes" in data:
         return data["scenes"]
     return data if isinstance(data, list) else []
@@ -280,7 +303,7 @@ Return STRICT JSON:
   "first_comment": "Thought-provoking question for viewers, ZERO URLs",
   "chapters": ["Chapter 1 Title", "Chapter 2 Title", ...]
 }}"""
-    meta = _extract_json(_call_gemini(outline_prompt, max_tokens=2048, json_mode=True))
+    meta = _call_gemini_json(outline_prompt, max_tokens=4096, temperature=0.8)
     chapters = (meta.get("chapters") or [])[:num_chapters]
     while len(chapters) < num_chapters:
         chapters.append(f"Part {len(chapters) + 1}: Deeper Evidence")
