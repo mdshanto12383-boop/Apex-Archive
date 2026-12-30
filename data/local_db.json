@@ -915,14 +915,17 @@
       "thumbnail_headline": "IMPOSSIBLE ECHO",
       "id": "516fd41e-0023-4c59-a6a9-79bac62a9dda",
       "created_at": "2026-12-30T01:34:12.339362+00:00",
-      "updated_at": "2026-12-30T01:34:22.506008+00:00",
+      "updated_at": "2026-12-30T06:32:49.884615+00:00",
       "youtube_video_id": "CBLXUKJiEvw",
       "youtube_url": "https://youtube.com/shorts/CBLXUKJiEvw",
       "youtube_status": "scheduled",
       "facebook_video_id": "1829088881727248",
       "facebook_post_id": "122097909231607241",
       "facebook_url": "https://www.facebook.com/reel/1829088881727248",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1829088881727248_1513008170966441",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T06:32:49.884596+00:00"
     },
     {
       "topic_key": "the-1991-submarine-anomaly-that-defied-acoustic-physics-99fc89b7",
@@ -953,14 +956,17 @@
       "thumbnail_headline": "ECO IMPOSIBLE",
       "id": "c671a7ef-5ffb-41e3-bf11-95d4ccbdf361",
       "created_at": "2026-12-30T01:36:31.828534+00:00",
-      "updated_at": "2026-12-30T01:36:41.730183+00:00",
+      "updated_at": "2026-12-30T06:32:52.092235+00:00",
       "youtube_video_id": "PW28aYXoFuA",
       "youtube_url": "https://youtube.com/shorts/PW28aYXoFuA",
       "youtube_status": "scheduled",
       "facebook_video_id": "1503520234445163",
       "facebook_post_id": "122101620771602295",
       "facebook_url": "https://www.facebook.com/reel/1503520234445163",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1503520234445163_1120385814348857",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T06:32:52.092216+00:00"
     },
     {
       "topic_key": "the-1991-submarine-anomaly-that-defied-acoustic-physics-99fc89b7",
@@ -991,14 +997,17 @@
       "thumbnail_headline": "UNMÖGLICHES ECHO",
       "id": "bc042448-a21a-450f-b556-b81872e51701",
       "created_at": "2026-12-30T01:38:50.781294+00:00",
-      "updated_at": "2026-12-30T01:39:04.377832+00:00",
+      "updated_at": "2026-12-30T06:32:55.527839+00:00",
       "youtube_video_id": "HRA3NA6bHpk",
       "youtube_url": "https://youtube.com/shorts/HRA3NA6bHpk",
       "youtube_status": "scheduled",
       "facebook_video_id": "1486633960201977",
       "facebook_post_id": "122095868943610383",
       "facebook_url": "https://www.facebook.com/reel/1486633960201977",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1486633960201977_1754239102723422",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T06:32:55.527821+00:00"
     },
     {
       "topic_key": "the-1991-submarine-anomaly-that-defied-acoustic-physics-99fc89b7",
@@ -1029,14 +1038,17 @@
       "thumbnail_headline": "ÉCHO INEXPLIQUÉ",
       "id": "c573a7b9-3060-4cb2-8c79-62580e04a0ed",
       "created_at": "2026-12-30T01:41:06.145702+00:00",
-      "updated_at": "2026-12-30T01:41:18.155639+00:00",
+      "updated_at": "2026-12-30T06:32:57.501990+00:00",
       "youtube_video_id": "wVGSaPoqSBc",
       "youtube_url": "https://youtube.com/shorts/wVGSaPoqSBc",
       "youtube_status": "scheduled",
       "facebook_video_id": "1205132822006677",
       "facebook_post_id": "122100654873604258",
       "facebook_url": "https://www.facebook.com/reel/1205132822006677",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1205132822006677_1180868084700317",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T06:32:57.501971+00:00"
     },
     {
       "topic_key": "the-1991-submarine-anomaly-that-defied-acoustic-physics-99fc89b7",
@@ -1067,14 +1079,17 @@
       "thumbnail_headline": "ECO IMPOSSÍVEL",
       "id": "2a5d0071-12be-49cc-b0fd-eb03cc148313",
       "created_at": "2026-12-30T01:44:13.253039+00:00",
-      "updated_at": "2026-12-30T01:44:24.495741+00:00",
+      "updated_at": "2026-12-30T06:33:00.108993+00:00",
       "youtube_video_id": "ChGg_06Zfyg",
       "youtube_url": "https://youtube.com/shorts/ChGg_06Zfyg",
       "youtube_status": "scheduled",
       "facebook_video_id": "941416645665044",
       "facebook_post_id": "122098022397607236",
       "facebook_url": "https://www.facebook.com/reel/941416645665044",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "941416645665044_4634806320097737",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-30T06:33:00.108975+00:00"
     },
     {
       "topic_key": "the-1991-submarine-anomaly-that-defied-acoustic-physics-99fc89b7",
@@ -1823,6 +1838,70 @@
       "status": "ok",
       "message": "42219578650974163_2616610295503010",
       "created_at": "2026-12-30T06:02:45.746519+00:00"
+    },
+    {
+      "video_id": "516fd41e-0023-4c59-a6a9-79bac62a9dda",
+      "platform": "comment",
+      "language": "en",
+      "status": "ok",
+      "message": "1829088881727248_1513008170966441",
+      "created_at": "2026-12-30T06:32:50.110522+00:00"
+    },
+    {
+      "video_id": "c671a7ef-5ffb-41e3-bf11-95d4ccbdf361",
+      "platform": "comment",
+      "language": "es",
+      "status": "ok",
+      "message": "1503520234445163_1120385814348857",
+      "created_at": "2026-12-30T06:32:52.632599+00:00"
+    },
+    {
+      "video_id": "bc042448-a21a-450f-b556-b81872e51701",
+      "platform": "comment",
+      "language": "de",
+      "status": "ok",
+      "message": "1486633960201977_1754239102723422",
+      "created_at": "2026-12-30T06:32:55.730929+00:00"
+    },
+    {
+      "video_id": "c573a7b9-3060-4cb2-8c79-62580e04a0ed",
+      "platform": "comment",
+      "language": "fr",
+      "status": "ok",
+      "message": "1205132822006677_1180868084700317",
+      "created_at": "2026-12-30T06:32:57.683883+00:00"
+    },
+    {
+      "video_id": "2a5d0071-12be-49cc-b0fd-eb03cc148313",
+      "platform": "comment",
+      "language": "pt",
+      "status": "ok",
+      "message": "941416645665044_4634806320097737",
+      "created_at": "2026-12-30T06:33:00.312101+00:00"
+    },
+    {
+      "video_id": "0584a19f-0f5b-4734-bd59-1ca807b352da",
+      "platform": "comment",
+      "language": "en",
+      "status": "ok",
+      "message": "1677178961108376_1541175894618165",
+      "created_at": "2026-12-30T06:33:02.719978+00:00"
+    },
+    {
+      "video_id": "79b48857-f3bd-40fb-a2fc-2e1994b4bb51",
+      "platform": "comment",
+      "language": "es",
+      "status": "ok",
+      "message": "4588613131454429_40874719792175804",
+      "created_at": "2026-12-30T06:33:05.167393+00:00"
+    },
+    {
+      "video_id": "a23a9737-c25c-4c2d-8a36-068efaede6d6",
+      "platform": "comment",
+      "language": "de",
+      "status": "ok",
+      "message": "1739472364235588_2216800798935954",
+      "created_at": "2026-12-30T06:33:08.177415+00:00"
     }
   ]
 }
