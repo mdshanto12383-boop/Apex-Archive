@@ -1984,14 +1984,17 @@
       "thumbnail_headline": "RADAR ANOMALIES",
       "id": "38a021a9-25f4-4ee9-b9c8-2f781a3ce955",
       "created_at": "2026-12-31T20:34:29.138858+00:00",
-      "updated_at": "2026-12-31T20:34:43.774591+00:00",
+      "updated_at": "2026-12-31T22:02:32.651454+00:00",
       "youtube_video_id": "7F1BSOL3AfA",
       "youtube_url": "https://youtube.com/shorts/7F1BSOL3AfA",
       "youtube_status": "scheduled",
       "facebook_video_id": "1218398284232374",
       "facebook_post_id": "122099459337607241",
       "facebook_url": "https://www.facebook.com/reel/1218398284232374",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1218398284232374_2461922061307766",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-31T22:02:32.651436+00:00"
     },
     {
       "topic_key": "the-1952-washington-dc-radar-anomalies-that-defied-air-defen-58a203a0",
@@ -2136,14 +2139,17 @@
       "thumbnail_headline": "RADAR INEXPLICÁVEL",
       "id": "52f8b1f8-bd53-44ea-b187-7840accb38d5",
       "created_at": "2026-12-31T20:46:20.759830+00:00",
-      "updated_at": "2026-12-31T20:46:32.174002+00:00",
+      "updated_at": "2026-12-31T22:02:35.710048+00:00",
       "youtube_video_id": "7ls_unKYnTQ",
       "youtube_url": "https://youtube.com/shorts/7ls_unKYnTQ",
       "youtube_status": "scheduled",
       "facebook_video_id": "4086412644834398",
       "facebook_post_id": "122099337063607236",
       "facebook_url": "https://www.facebook.com/reel/4086412644834398",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "4086412644834398_1197137299674124",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2026-12-31T22:02:35.710030+00:00"
     },
     {
       "topic_key": "the-1952-washington-dc-radar-anomalies-that-defied-air-defen-58a203a0",
@@ -3452,6 +3458,22 @@
       "status": "ok",
       "message": "https://www.facebook.com/reel/1489023016125961",
       "created_at": "2026-12-31T20:52:17.873524+00:00"
+    },
+    {
+      "video_id": "38a021a9-25f4-4ee9-b9c8-2f781a3ce955",
+      "platform": "comment",
+      "language": "en",
+      "status": "ok",
+      "message": "1218398284232374_2461922061307766",
+      "created_at": "2026-12-31T22:02:33.232584+00:00"
+    },
+    {
+      "video_id": "52f8b1f8-bd53-44ea-b187-7840accb38d5",
+      "platform": "comment",
+      "language": "pt",
+      "status": "ok",
+      "message": "4086412644834398_1197137299674124",
+      "created_at": "2026-12-31T22:02:35.924161+00:00"
     }
   ]
 }
