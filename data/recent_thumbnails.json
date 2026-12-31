@@ -335,6 +335,62 @@
       "prompt": "A glowing analog seismograph needle violently spiking on aged parchment paper, dark obsidian cinematic rim lighting, macro photography, high contrast, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-cyan rim lightin",
       "headline": "의문의 지진파",
       "created_at": "2026-12-30T21:02:11.422318+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "en",
+      "bg_hash": "72818f5994535b85",
+      "prompt": "A rusted Viking lander mechanical arm resting on a stark, desolate Martian soil surface, dramatic crimson rim lighting, dark moody cosmic background, hyper-detailed, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-c",
+      "headline": "MARS 1976 LIFE?",
+      "created_at": "2026-12-31T01:34:11.405747+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "es",
+      "bg_hash": "59c69cf693757804",
+      "prompt": "A rusted Viking lander mechanical arm resting on a stark, desolate Martian soil surface, dramatic crimson rim lighting, dark moody cosmic background, hyper-detailed, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-c",
+      "headline": "¿VIDA EN MARTE?",
+      "created_at": "2026-12-31T01:36:12.707425+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "de",
+      "bg_hash": "358e469abeebe739",
+      "prompt": "A rusted Viking lander mechanical arm resting on a stark, desolate Martian soil surface, dramatic crimson rim lighting, dark moody cosmic background, hyper-detailed, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-c",
+      "headline": "MARS 1976 LEBEN?",
+      "created_at": "2026-12-31T01:38:31.096956+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "fr",
+      "bg_hash": "8eb066dbb1470e2a",
+      "prompt": "A rusted Viking lander mechanical arm resting on a stark, desolate Martian soil surface, dramatic crimson rim lighting, dark moody cosmic background, hyper-detailed, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-c",
+      "headline": "VIE SUR MARS ?",
+      "created_at": "2026-12-31T01:40:30.996867+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "pt",
+      "bg_hash": "9829bd39d774e7e6",
+      "prompt": "A rusted Viking lander mechanical arm resting on a stark, desolate Martian soil surface, dramatic crimson rim lighting, dark moody cosmic background, hyper-detailed, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-c",
+      "headline": "VIDA EM MARTE?",
+      "created_at": "2026-12-31T01:43:01.858634+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "ja",
+      "bg_hash": "753b86f593b551a0",
+      "prompt": "A rusted Viking lander mechanical arm resting on a stark, desolate Martian soil surface, dramatic crimson rim lighting, dark moody cosmic background, hyper-detailed, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-c",
+      "headline": "火星に生命反応",
+      "created_at": "2026-12-31T01:45:24.246953+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "ko",
+      "bg_hash": "de0dcce3d9ba0b03",
+      "prompt": "A rusted Viking lander mechanical arm resting on a stark, desolate Martian soil surface, dramatic crimson rim lighting, dark moody cosmic background, hyper-detailed, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-c",
+      "headline": "화성 생명체흔적",
+      "created_at": "2026-12-31T01:47:48.736501+00:00"
     }
   ]
 }
