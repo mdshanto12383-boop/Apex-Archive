@@ -1,4 +1,5 @@
 import shutil
+import time
 import traceback
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -95,9 +96,12 @@ def run_batch(
             shared_visuals.append(str(img_path))
 
         results: List[Dict[str, Any]] = []
-        for lang in langs:
+        for idx_lang, lang in enumerate(langs):
             if lang not in LANG_NAMES:
                 continue
+            if idx_lang > 0 and not dry_run:
+                # Polite inter-language pacing to prevent Gemini 429 burst throttling
+                time.sleep(1.5)
             print(f"\n[Pipeline] === Processing {lang.upper()} ({video_format}) ===")
             work_dir = TEMP_DIR / f"{topic['topic_key'][:16]}_{lang}"
             work_dir.mkdir(parents=True, exist_ok=True)

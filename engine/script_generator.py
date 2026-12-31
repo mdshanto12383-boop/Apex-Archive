@@ -39,7 +39,7 @@ def _call_gemini(prompt: str, max_tokens: int = 8192, temperature: float = 0.85,
     last_err = None
     for model in GEMINI_MODEL_CHAIN:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 r = requests.post(url, json=payload, timeout=90)
                 if r.status_code == 200:
@@ -50,10 +50,16 @@ def _call_gemini(prompt: str, max_tokens: int = 8192, temperature: float = 0.85,
                         text = "".join(p.get("text", "") for p in parts).strip()
                         if text:
                             return text
+                if r.status_code == 429 or "RESOURCE_EXHAUSTED" in r.text:
+                    retry_after = int(r.headers.get("Retry-After", "0") or 0)
+                    wait_s = max(retry_after, min(28, 4 * (2 ** attempt)))
+                    last_err = f"{model} HTTP 429 RESOURCE_EXHAUSTED (backoff {wait_s}s)"
+                    time.sleep(wait_s)
+                    continue
                 last_err = f"{model} HTTP {r.status_code}: {r.text[:200]}"
             except Exception as exc:
                 last_err = f"{model} ERR: {exc}"
-            time.sleep(3 * (attempt + 1))
+            time.sleep(min(20, 3 * (2 ** attempt)))
     raise RuntimeError(f"All Gemini models failed. Last error: {last_err}")
 
 
@@ -174,6 +180,10 @@ def pick_unique_topic(used_keys: List[str], fmt: str, forced_topic: Optional[str
     if forced_topic:
         return {"topic_key": _normalize_topic_key(forced_topic), "topic_title": forced_topic}
 
+    from engine.analytics_feedback import get_winner_guidance_prompt
+
+    winner_hint = get_winner_guidance_prompt()
+    hint_line = f"\n{winner_hint}" if winner_hint else ""
     avoid = ", ".join(used_keys[-40:]) if used_keys else "none"
     fmt_desc = {
         "short": "a razor-sharp 55-second vertical mystery mystery/anomaly hook",
@@ -182,7 +192,7 @@ def pick_unique_topic(used_keys: List[str], fmt: str, forced_topic: Optional[str
     }[fmt]
     prompt = f"""You are the lead showrunner for "Apex Archive".
 Niche: Forbidden Science, Cosmic Anomalies, Unexplained Phenomena & Lost Ancient Engineering.
-Tone: High-retention, cinematic, evidence-grounded (use framing like "documented anomaly", "unresolved evidence", "proposed theory"), ZERO fluff, ZERO fake claims.
+Tone: High-retention, cinematic, evidence-grounded (use framing like "documented anomaly", "unresolved evidence", "proposed theory"), ZERO fluff, ZERO fake claims.{hint_line}
 
 Pick 1 compelling, globally fascinating topic ideal for {fmt_desc}.
 Do NOT repeat or closely resemble these used topic keys: {avoid}

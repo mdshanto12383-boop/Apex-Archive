@@ -1,0 +1,35 @@
+{
+  "yt_elig": 7,
+  "fb_elig": 7,
+  "yt_total_views": 138,
+  "fb_total_views": 5902,
+  "yt_views_by_lang": {
+    "en": 2,
+    "es": 33,
+    "de": 57,
+    "fr": 34,
+    "pt": 2,
+    "ja": 4,
+    "ko": 6
+  },
+  "fb_views_by_lang": {
+    "en": 230,
+    "es": 2755,
+    "de": 1357,
+    "fr": 244,
+    "pt": 1063,
+    "ja": 2,
+    "ko": 251
+  },
+  "top_langs": [
+    "es",
+    "de",
+    "pt"
+  ],
+  "top_topic_themes": [
+    "El evento de Tunguska de 1908 desafía la físi",
+    "Das Tunguska-Ereignis von 1908: Rätsel der Ph",
+    "O Mistério de Tunguska de 1908 Desafia a Físi"
+  ],
+  "updated_at": "2026-12-31T06:45:38.520232+00:00"
+}

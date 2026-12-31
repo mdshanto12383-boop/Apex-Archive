@@ -16,6 +16,39 @@ from engine.config import (
 from engine.script_generator import sanitize_youtube_text
 
 
+FB_GRAPH_VERSION_FALLBACKS = [FACEBOOK_GRAPH_VERSION, "v20.0"]
+
+
+def _format_fb_error(resp: requests.Response) -> str:
+    """Extract non-secret Graph API error code/subcode/message for clean HTTP 400 logging."""
+    try:
+        err = (resp.json() or {}).get("error") or {}
+        code = err.get("code")
+        sub = err.get("error_subcode")
+        msg = str(err.get("message", ""))[:180]
+        return f"code={code} subcode={sub} msg={msg}"
+    except Exception:
+        return resp.text[:180].replace("\n", " ")
+
+
+def _fb_get_with_fallback(path: str, params: Dict[str, Any], timeout: int = 20) -> requests.Response:
+    """Safe Facebook Graph GET with API version fallback & clean HTTP 400 tolerance."""
+    last_resp = None
+    for ver in FB_GRAPH_VERSION_FALLBACKS:
+        url = f"https://graph.facebook.com/{ver}/{path.lstrip('/')}"
+        r = requests.get(url, params=params, timeout=timeout)
+        last_resp = r
+        if r.status_code == 200:
+            return r
+        # Retry older version only on deprecated-version / unknown-field style 400 errors
+        if r.status_code == 400:
+            err_msg = _format_fb_error(r).lower()
+            if "deprecated" in err_msg or "version" in err_msg or "nonexisting field" in err_msg:
+                continue
+        break
+    return last_resp
+
+
 def _trim_tags(tags: List[str], max_tags: int = 20, max_total_chars: int = 500) -> List[str]:
     clean: List[str] = []
     total = 0
