@@ -1,25 +1,25 @@
 {
   "yt_elig": 7,
   "fb_elig": 7,
-  "yt_total_views": 138,
-  "fb_total_views": 5902,
+  "yt_total_views": 252,
+  "fb_total_views": 6196,
   "yt_views_by_lang": {
     "en": 2,
-    "es": 33,
-    "de": 57,
-    "fr": 34,
-    "pt": 2,
+    "es": 45,
+    "de": 74,
+    "fr": 63,
+    "pt": 33,
     "ja": 4,
-    "ko": 6
+    "ko": 31
   },
   "fb_views_by_lang": {
-    "en": 230,
-    "es": 2755,
-    "de": 1357,
-    "fr": 244,
-    "pt": 1063,
+    "en": 398,
+    "es": 2790,
+    "de": 1391,
+    "fr": 249,
+    "pt": 1106,
     "ja": 2,
-    "ko": 251
+    "ko": 260
   },
   "top_langs": [
     "es",
@@ -28,8 +28,8 @@
   ],
   "top_topic_themes": [
     "El evento de Tunguska de 1908 desafía la físi",
-    "Das Tunguska-Ereignis von 1908: Rätsel der Ph",
-    "O Mistério de Tunguska de 1908 Desafia a Físi"
+    "O Mistério de Tunguska de 1908 Desafia a Físi",
+    "Das Tunguska-Ereignis von 1908: Rätsel der Ph"
   ],
-  "updated_at": "2026-12-31T06:45:38.520232+00:00"
+  "updated_at": "2027-01-01T06:51:11.924411+00:00"
 }
