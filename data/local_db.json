@@ -2869,14 +2869,17 @@
       "thumbnail_headline": "RADAR GHOST",
       "id": "2df9e165-cf1a-4214-adb2-dac6d1ebb63e",
       "created_at": "2027-01-01T20:34:16.110698+00:00",
-      "updated_at": "2027-01-01T20:34:28.530041+00:00",
+      "updated_at": "2027-01-01T22:02:33.738544+00:00",
       "youtube_video_id": "zuzHaIhtszM",
       "youtube_url": "https://youtube.com/shorts/zuzHaIhtszM",
       "youtube_status": "scheduled",
       "facebook_video_id": "4969223193305389",
       "facebook_post_id": "122100499803607241",
       "facebook_url": "https://www.facebook.com/reel/4969223193305389",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "4969223193305389_1163117093383754",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-01T22:02:33.738526+00:00"
     },
     {
       "topic_key": "the-1944-british-radar-anomaly-that-defied-atmospheric-physi-c7af44d9",
@@ -3021,14 +3024,17 @@
       "thumbnail_headline": "RADAR FANTASMA?",
       "id": "6a6be203-f319-4eab-b989-3fb8da3107e3",
       "created_at": "2027-01-01T20:42:42.731926+00:00",
-      "updated_at": "2027-01-01T20:42:55.360956+00:00",
+      "updated_at": "2027-01-01T22:02:36.872203+00:00",
       "youtube_video_id": "WPvUgk6URxE",
       "youtube_url": "https://youtube.com/shorts/WPvUgk6URxE",
       "youtube_status": "scheduled",
       "facebook_video_id": "2273178923615032",
       "facebook_post_id": "122100364467607236",
       "facebook_url": "https://www.facebook.com/reel/2273178923615032",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "2273178923615032_1518316370243617",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-01T22:02:36.872183+00:00"
     },
     {
       "topic_key": "the-1944-british-radar-anomaly-that-defied-atmospheric-physi-c7af44d9",
@@ -4859,6 +4865,22 @@
       "status": "ok",
       "message": "https://www.facebook.com/reel/1231272836132780",
       "created_at": "2027-01-01T20:47:15.278351+00:00"
+    },
+    {
+      "video_id": "2df9e165-cf1a-4214-adb2-dac6d1ebb63e",
+      "platform": "comment",
+      "language": "en",
+      "status": "ok",
+      "message": "4969223193305389_1163117093383754",
+      "created_at": "2027-01-01T22:02:34.397810+00:00"
+    },
+    {
+      "video_id": "6a6be203-f319-4eab-b989-3fb8da3107e3",
+      "platform": "comment",
+      "language": "pt",
+      "status": "ok",
+      "message": "2273178923615032_1518316370243617",
+      "created_at": "2027-01-01T22:02:37.135334+00:00"
     }
   ]
 }
