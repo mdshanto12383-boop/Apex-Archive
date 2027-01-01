@@ -2461,14 +2461,17 @@
       "thumbnail_headline": "謎の72秒",
       "id": "c3bef49a-104f-4845-9dc1-af8c25a3551a",
       "created_at": "2027-01-01T01:45:56.442336+00:00",
-      "updated_at": "2027-01-01T01:46:11.951099+00:00",
+      "updated_at": "2027-01-01T06:02:34.333651+00:00",
       "youtube_video_id": "656DN6iX1IY",
       "youtube_url": "https://youtube.com/shorts/656DN6iX1IY",
       "youtube_status": "scheduled",
       "facebook_video_id": "2289083578342224",
       "facebook_post_id": "122095558839613442",
       "facebook_url": "https://www.facebook.com/reel/2289083578342224",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "2289083578342224_2288717871740166",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-01T06:02:34.333631+00:00"
     },
     {
       "topic_key": "the-1977-wow-signal-points-to-deep-space-mystery-69609da2",
@@ -2499,14 +2502,17 @@
       "thumbnail_headline": "72초의 신호",
       "id": "efe8eb2f-4ff1-4da0-a776-f6d100d51368",
       "created_at": "2027-01-01T01:48:25.877794+00:00",
-      "updated_at": "2027-01-01T01:48:41.369775+00:00",
+      "updated_at": "2027-01-01T06:02:38.253063+00:00",
       "youtube_video_id": "Frm0jq9qicw",
       "youtube_url": "https://youtube.com/shorts/Frm0jq9qicw",
       "youtube_status": "scheduled",
       "facebook_video_id": "1170492952419306",
       "facebook_post_id": "122100149811605742",
       "facebook_url": "https://www.facebook.com/reel/1170492952419306",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1170492952419306_29638782745743223",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-01T06:02:38.253045+00:00"
     },
     {
       "topic_key": "the-1959-dyatlov-pass-anomaly-that-defied-atmospheric-physic-9dbcb94d",
@@ -2748,14 +2754,17 @@
       "thumbnail_headline": "物理法則の崩壊",
       "id": "8b820798-045e-46b5-a440-687f411aaf55",
       "created_at": "2027-01-01T05:13:59.220568+00:00",
-      "updated_at": "2027-01-01T05:14:35.252783+00:00",
+      "updated_at": "2027-01-01T06:02:41.218822+00:00",
       "youtube_video_id": "vtfOP-LrI-Q",
       "youtube_url": "https://youtu.be/vtfOP-LrI-Q",
       "youtube_status": "scheduled",
       "facebook_video_id": "2207298849889697",
       "facebook_post_id": "1608511862348478_2207298849889697",
       "facebook_url": "https://www.facebook.com/1608511862348478/videos/2207298849889697",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "2207298849889697_1892086371980575",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-01T06:02:41.218782+00:00"
     },
     {
       "topic_key": "the-1959-dyatlov-pass-anomaly-that-defied-atmospheric-physic-9dbcb94d",
@@ -2789,14 +2798,17 @@
       "thumbnail_headline": "불가능한 물리학",
       "id": "ea0d5232-8174-486a-a420-09b8482a8333",
       "created_at": "2027-01-01T05:20:37.691579+00:00",
-      "updated_at": "2027-01-01T05:21:09.273673+00:00",
+      "updated_at": "2027-01-01T06:02:44.968497+00:00",
       "youtube_video_id": "u-qc4a7SYBs",
       "youtube_url": "https://youtu.be/u-qc4a7SYBs",
       "youtube_status": "scheduled",
       "facebook_video_id": "1211634424545361",
       "facebook_post_id": "1567393673122741_1211634424545361",
       "facebook_url": "https://www.facebook.com/1567393673122741/videos/1211634424545361",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1211634424545361_1544368850887338",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-01T06:02:44.968478+00:00"
     }
   ],
   "used_topics": [
@@ -4321,6 +4333,38 @@
       "status": "ok",
       "message": "https://www.facebook.com/1567393673122741/videos/1211634424545361",
       "created_at": "2027-01-01T05:21:09.573117+00:00"
+    },
+    {
+      "video_id": "c3bef49a-104f-4845-9dc1-af8c25a3551a",
+      "platform": "comment",
+      "language": "ja",
+      "status": "ok",
+      "message": "2289083578342224_2288717871740166",
+      "created_at": "2027-01-01T06:02:34.855064+00:00"
+    },
+    {
+      "video_id": "efe8eb2f-4ff1-4da0-a776-f6d100d51368",
+      "platform": "comment",
+      "language": "ko",
+      "status": "ok",
+      "message": "1170492952419306_29638782745743223",
+      "created_at": "2027-01-01T06:02:38.706693+00:00"
+    },
+    {
+      "video_id": "8b820798-045e-46b5-a440-687f411aaf55",
+      "platform": "comment",
+      "language": "ja",
+      "status": "ok",
+      "message": "2207298849889697_1892086371980575",
+      "created_at": "2027-01-01T06:02:41.857008+00:00"
+    },
+    {
+      "video_id": "ea0d5232-8174-486a-a420-09b8482a8333",
+      "platform": "comment",
+      "language": "ko",
+      "status": "ok",
+      "message": "1211634424545361_1544368850887338",
+      "created_at": "2027-01-01T06:02:45.556409+00:00"
     }
   ]
 }
