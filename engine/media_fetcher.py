@@ -9,9 +9,18 @@ from PIL import Image, ImageDraw, ImageFilter
 from engine.config import get_env
 
 BAD_PIXABAY_WORDS = {
+    # Watermarks / branding / templates
     "logo", "watermark", "shutterstock", "getty", "istock", "vecteezy",
     "template", "mockup", "frame", "border", "banner", "poster", "icon",
-    "sticker", "text", "typography", "sign", "brand", "ad", "sale",
+    "sticker", "brand", "ad", "sale", "promo", "flyer",
+    # Synthetic text / UI / chart artifacts
+    "text", "typography", "sign", "caption", "subtitle", "infographic",
+    "diagram", "chart", "graph", "screenshot", "ui", "interface", "widget",
+    "meme", "quote", "letter", "font", "cartoon", "comic", "clipart", "emoji",
+    # Off-domain lifestyle artifacts
+    "selfie", "influencer", "fashion", "makeup", "beauty", "fitness", "gym",
+    "workout", "cooking", "kitchen", "food", "party", "wedding", "baby",
+    "family", "shopping", "coffee", "cafe", "restaurant", "smartphone", "laptop",
 }
 
 
@@ -24,7 +33,9 @@ def generate_flux_image(prompt: str, out_path: Path, steps: int = 4) -> Optional
     url = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/@cf/black-forest-labs/flux-1-schnell"
     clean_prompt = (
         f"{prompt}, ultra-cinematic dark documentary photography, obsidian navy and antique gold lighting, "
-        "subtle cyan rim glow, atmospheric depth, photorealistic, NO text, NO letters, NO watermark, NO logo, NO border"
+        "subtle cyan rim glow, atmospheric depth, photorealistic, "
+        "NO text, NO letters, NO gibberish HUD labels, NO captions, NO infographic overlays, "
+        "NO modern lifestyle selfies, NO cartoon or clipart, NO watermark, NO logo, NO border"
     )
     try:
         r = requests.post(

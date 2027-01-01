@@ -158,22 +158,124 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 t_local += c_dur
         cursor += dur
 
+    # Concise localized closing CTA during the final ~3.5s (high-contrast, safe-zone)
+    cta_text = CLOSING_CTA_TEXT.get(lang, CLOSING_CTA_TEXT["en"])
+    if cta_text and total_dur >= 12.0:
+        cta_start = max(0.0, total_dur - 3.5)
+        cta_clamped = _clamp_overlay_text(
+            cta_text,
+            max_chars=18 if lang in ("ja", "ko") else 34,
+            max_words=6,
+            lang=lang,
+        )
+        if cta_clamped:
+            lines.append(
+                f"Dialogue: 2,{_fmt_ass_time(cta_start)},{_fmt_ass_time(total_dur)},Era,,0,0,0,,{{\\an8\\fad(250,350)}}{_esc_ass(cta_clamped)}\n"
+            )
+
     out_ass.parent.mkdir(parents=True, exist_ok=True)
     out_ass.write_text("".join(lines), encoding="utf-8")
     return out_ass
 
 
+# Concise localized closing CTAs (shown during final ~3.5s in safe-zone)
+CLOSING_CTA_TEXT: Dict[str, str] = {
+    "en": "Follow for the next mystery",
+    "es": "Sigue para el próximo misterio",
+    "de": "Folge für das nächste Rätsel",
+    "fr": "Abonne-toi pour le prochain mystère",
+    "pt": "Siga para o próximo mistério",
+    "ja": "次の謎を見逃さないようフォロー",
+    "ko": "다음 미스터리를 위해 팔로우하세요",
+}
+
+BROLL_PRIORITY_KEYWORDS = (
+    "control room", "telescope", "observatory", "starfield", "galaxy",
+    "nebula", "cosmos", "cosmic", "space", "deep space", "satellite",
+    "radar", "signal", "antenna", "universe", "planet", "orbit",
+)
+
+
+def _split_long_shots(scenes: List[Dict], pad: float) -> List[Dict]:
+    """Break long 6–8s+ shots (especially cosmic/control-room/telescope B-roll)
+    into crisp 2.5–3.5s sub-shots with distinct Ken Burns motion presets.
+    """
+    expanded: List[Dict] = []
+    motion_idx = 0
+    total_scenes = len(scenes)
+    for idx, sc in enumerate(scenes):
+        clip_dur = float(sc["duration"]) + (pad if idx < total_scenes - 1 else 0.0)
+        prompt_blob = (
+            f"{sc.get('visual_prompt', '')} {sc.get('stock_query', '')} {sc.get('narration', '')}"
+        ).lower()
+        is_broll = any(k in prompt_blob for k in BROLL_PRIORITY_KEYWORDS)
+
+        # Target 2.5–3.5s per cut for B-roll or any shot >= 5.2s
+        if clip_dur > (3.8 if is_broll else 5.2):
+            target_seg = 2.9 if is_broll else 3.2
+            parts = max(2, int(round(clip_dur / target_seg)))
+            # Keep every cut within comfortable 2.4–3.6s bounds
+            while parts > 1 and (clip_dur / parts) < 2.4:
+                parts -= 1
+            while (clip_dur / parts) > 3.6:
+                parts += 1
+            seg_dur = clip_dur / parts
+            for _ in range(parts):
+                expanded.append({
+                    "image_path": sc["image_path"],
+                    "duration": seg_dur,
+                    "motion_idx": motion_idx,
+                })
+                motion_idx += 1
+        else:
+            expanded.append({
+                "image_path": sc["image_path"],
+                "duration": clip_dur,
+                "motion_idx": motion_idx,
+            })
+            motion_idx += 1
+    return expanded
+
+
 def _render_scene_clip(image_path: Path, duration: float, width: int, height: int, fps: int, out_mp4: Path, idx: int) -> Path:
-    """Render smooth Ken Burns slow zoom/pan clip for a single scene."""
+    """Render dynamic Ken Burns clip with 6 distinct zoom/pan motion presets."""
     frames = max(int(duration * fps), fps)
-    if idx % 2 == 0:
-        z_expr = "min(zoom+0.0005,1.10)"
+    mode = idx % 6
+    if mode == 0:
+        # Smooth zoom-in center
+        z_expr = "min(zoom+0.0010,1.14)"
+        x_expr = "iw/2-(iw/zoom/2)"
+        y_expr = "ih/2-(ih/zoom/2)"
+    elif mode == 1:
+        # Smooth zoom-out center
+        z_expr = "if(lte(zoom,1.0),1.14,max(1.001,zoom-0.0010))"
+        x_expr = "iw/2-(iw/zoom/2)"
+        y_expr = "ih/2-(ih/zoom/2)"
+    elif mode == 2:
+        # Slow pan left -> right at slight zoom
+        z_expr = "1.12"
+        x_expr = f"(iw-iw/zoom)*(on/{frames})"
+        y_expr = "ih/2-(ih/zoom/2)"
+    elif mode == 3:
+        # Slow pan right -> left at slight zoom
+        z_expr = "1.12"
+        x_expr = f"(iw-iw/zoom)*(1-on/{frames})"
+        y_expr = "ih/2-(ih/zoom/2)"
+    elif mode == 4:
+        # Subtle push upward
+        z_expr = "min(zoom+0.0008,1.13)"
+        x_expr = "iw/2-(iw/zoom/2)"
+        y_expr = f"(ih-ih/zoom)*(1-on/{frames})*0.75"
     else:
-        z_expr = "if(lte(zoom,1.0),1.10,max(1.001,zoom-0.0005))"
+        # Subtle pull downward
+        z_expr = "if(lte(zoom,1.0),1.13,max(1.001,zoom-0.0008))"
+        x_expr = "iw/2-(iw/zoom/2)"
+        y_expr = f"(ih-ih/zoom)*(on/{frames})*0.75"
+
     vf = (
         f"scale={width * 2}:{height * 2}:force_original_aspect_ratio=increase,"
         f"crop={width * 2}:{height * 2},"
-        f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={width}x{height}:fps={fps},"
+        f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d={frames}:s={width}x{height}:fps={fps},"
         "format=yuv420p"
     )
     cmd = [
@@ -270,13 +372,16 @@ def compose_video(
 
     clips: List[Path] = []
     durs: List[float] = []
-    pad = xfade_dur if len(scenes) <= 18 else 0.0
-    for idx, sc in enumerate(scenes):
-        clip_dur = sc["duration"] + (pad if idx < len(scenes) - 1 else 0.0)
+    # Use xfade only on compact short-form clip counts; long subdivided renders use fast concat
+    base_pad = xfade_dur if len(scenes) <= 18 else 0.0
+    shots = _split_long_shots(scenes, pad=base_pad)
+    if len(shots) > 18 and base_pad > 0:
+        shots = _split_long_shots(scenes, pad=0.0)
+    for idx, sh in enumerate(shots):
         clip_path = work_dir / f"clip_{idx:03d}.mp4"
-        _render_scene_clip(Path(sc["image_path"]), clip_dur, width, height, fps, clip_path, idx)
+        _render_scene_clip(Path(sh["image_path"]), sh["duration"], width, height, fps, clip_path, sh["motion_idx"])
         clips.append(clip_path)
-        durs.append(clip_dur)
+        durs.append(sh["duration"])
 
     raw_video = work_dir / "raw_video.mp4"
     _concat_with_xfade(clips, durs, xfade_dur, raw_video)
