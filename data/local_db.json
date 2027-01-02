@@ -3346,14 +3346,17 @@
       "thumbnail_headline": "1977年の謎の信号",
       "id": "574fab26-bef3-47dc-8e0f-60f65285c930",
       "created_at": "2027-01-02T01:43:17.700514+00:00",
-      "updated_at": "2027-01-02T01:43:28.508441+00:00",
+      "updated_at": "2027-01-02T06:02:37.953081+00:00",
       "youtube_video_id": "mLfi22D0ESs",
       "youtube_url": "https://youtube.com/shorts/mLfi22D0ESs",
       "youtube_status": "scheduled",
       "facebook_video_id": "1028925829833154",
       "facebook_post_id": "122096378505613442",
       "facebook_url": "https://www.facebook.com/reel/1028925829833154",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1028925829833154_28863991029941544",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-02T06:02:37.953061+00:00"
     },
     {
       "topic_key": "the-1977-wow-signal-points-to-deep-space-mystery-5ad7af65",
@@ -3384,14 +3387,17 @@
       "thumbnail_headline": "1977년의 전파",
       "id": "bfb1225d-e905-4dcd-86e3-525408761cbd",
       "created_at": "2027-01-02T01:44:54.460616+00:00",
-      "updated_at": "2027-01-02T01:45:07.547823+00:00",
+      "updated_at": "2027-01-02T06:02:41.340203+00:00",
       "youtube_video_id": "LmAf4ExHEfo",
       "youtube_url": "https://youtube.com/shorts/LmAf4ExHEfo",
       "youtube_status": "scheduled",
       "facebook_video_id": "1934988384341929",
       "facebook_post_id": "122101159611605742",
       "facebook_url": "https://www.facebook.com/reel/1934988384341929",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1934988384341929_1908559410280226",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-02T06:02:41.340183+00:00"
     },
     {
       "topic_key": "the-1976-martian-viking-data-that-hinted-at-microbial-life-5fd7a595",
@@ -3635,14 +3641,17 @@
       "thumbnail_headline": "火星で生命を発見？",
       "id": "cb07bac4-a11e-4709-99af-a05eb19521c3",
       "created_at": "2027-01-02T05:24:49.193584+00:00",
-      "updated_at": "2027-01-02T05:25:40.440700+00:00",
+      "updated_at": "2027-01-02T06:02:43.715068+00:00",
       "youtube_video_id": "y7Avabhn8KQ",
       "youtube_url": "https://youtu.be/y7Avabhn8KQ",
       "youtube_status": "scheduled",
       "facebook_video_id": "1135652402840098",
       "facebook_post_id": "1608511862348478_1135652402840098",
       "facebook_url": "https://www.facebook.com/1608511862348478/videos/1135652402840098",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1135652402840098_3053907034968874",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-02T06:02:43.715048+00:00"
     },
     {
       "topic_key": "the-1976-martian-viking-data-that-hinted-at-microbial-life-5fd7a595",
@@ -3675,14 +3684,17 @@
       "thumbnail_headline": "화성 생명체 발견?",
       "id": "0f825523-7579-4162-b522-f5fc5852a467",
       "created_at": "2027-01-02T05:35:01.705275+00:00",
-      "updated_at": "2027-01-02T05:35:59.639200+00:00",
+      "updated_at": "2027-01-02T06:02:46.622199+00:00",
       "youtube_video_id": "7153NCq8wiQ",
       "youtube_url": "https://youtu.be/7153NCq8wiQ",
       "youtube_status": "scheduled",
       "facebook_video_id": "1190560393458608",
       "facebook_post_id": "1567393673122741_1190560393458608",
       "facebook_url": "https://www.facebook.com/1567393673122741/videos/1190560393458608",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1190560393458608_1216023284293819",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-02T06:02:46.622179+00:00"
     }
   ],
   "used_topics": [
@@ -5729,6 +5741,38 @@
       "status": "ok",
       "message": "https://www.facebook.com/1567393673122741/videos/1190560393458608",
       "created_at": "2027-01-02T05:36:00.531959+00:00"
+    },
+    {
+      "video_id": "574fab26-bef3-47dc-8e0f-60f65285c930",
+      "platform": "comment",
+      "language": "ja",
+      "status": "ok",
+      "message": "1028925829833154_28863991029941544",
+      "created_at": "2027-01-02T06:02:38.717631+00:00"
+    },
+    {
+      "video_id": "bfb1225d-e905-4dcd-86e3-525408761cbd",
+      "platform": "comment",
+      "language": "ko",
+      "status": "ok",
+      "message": "1934988384341929_1908559410280226",
+      "created_at": "2027-01-02T06:02:41.593519+00:00"
+    },
+    {
+      "video_id": "cb07bac4-a11e-4709-99af-a05eb19521c3",
+      "platform": "comment",
+      "language": "ja",
+      "status": "ok",
+      "message": "1135652402840098_3053907034968874",
+      "created_at": "2027-01-02T06:02:43.965235+00:00"
+    },
+    {
+      "video_id": "0f825523-7579-4162-b522-f5fc5852a467",
+      "platform": "comment",
+      "language": "ko",
+      "status": "ok",
+      "message": "1190560393458608_1216023284293819",
+      "created_at": "2027-01-02T06:02:46.890050+00:00"
     }
   ]
 }
