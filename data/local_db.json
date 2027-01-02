@@ -2910,14 +2910,17 @@
       "thumbnail_headline": "RADAR FANTASMA",
       "id": "489e16ae-508e-4065-96b1-08df5dec4e99",
       "created_at": "2027-01-01T20:36:09.818846+00:00",
-      "updated_at": "2027-01-01T20:36:21.680113+00:00",
+      "updated_at": "2027-01-02T00:32:34.797729+00:00",
       "youtube_video_id": "PmlJwC3ZPbU",
       "youtube_url": "https://youtube.com/shorts/PmlJwC3ZPbU",
       "youtube_status": "scheduled",
       "facebook_video_id": "4708196726131802",
       "facebook_post_id": "122104298619602295",
       "facebook_url": "https://www.facebook.com/reel/4708196726131802",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "4708196726131802_1212236754642573",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-02T00:32:34.797713+00:00"
     },
     {
       "topic_key": "the-1944-british-radar-anomaly-that-defied-atmospheric-physi-c7af44d9",
@@ -2948,14 +2951,17 @@
       "thumbnail_headline": "RADAR-PHANTOM",
       "id": "0fd83baf-8538-47f0-8ac9-e20385e2071d",
       "created_at": "2027-01-01T20:38:04.054673+00:00",
-      "updated_at": "2027-01-01T20:38:17.269741+00:00",
+      "updated_at": "2027-01-02T00:32:37.803938+00:00",
       "youtube_video_id": "7Ima2dAJH3U",
       "youtube_url": "https://youtube.com/shorts/7Ima2dAJH3U",
       "youtube_status": "scheduled",
       "facebook_video_id": "1088452814280128",
       "facebook_post_id": "122098147095610383",
       "facebook_url": "https://www.facebook.com/reel/1088452814280128",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1088452814280128_1498499989052531",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-02T00:32:37.803922+00:00"
     },
     {
       "topic_key": "the-1944-british-radar-anomaly-that-defied-atmospheric-physi-c7af44d9",
@@ -2986,14 +2992,17 @@
       "thumbnail_headline": "RADAR FANTÔME",
       "id": "273e18a5-1346-4564-85e2-37a986592b36",
       "created_at": "2027-01-01T20:40:35.957748+00:00",
-      "updated_at": "2027-01-01T20:40:47.596640+00:00",
+      "updated_at": "2027-01-02T00:32:40.253806+00:00",
       "youtube_video_id": "2R5b48vkXvg",
       "youtube_url": "https://youtube.com/shorts/2R5b48vkXvg",
       "youtube_status": "scheduled",
       "facebook_video_id": "1950123932814822",
       "facebook_post_id": "122103439731604258",
       "facebook_url": "https://www.facebook.com/reel/1950123932814822",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1950123932814822_1493120792353272",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-02T00:32:40.253791+00:00"
     },
     {
       "topic_key": "the-1944-british-radar-anomaly-that-defied-atmospheric-physi-c7af44d9",
@@ -3065,14 +3074,17 @@
       "thumbnail_headline": "消えない幻影",
       "id": "390f5bf1-0d70-4140-a0f3-a35c8c93dab6",
       "created_at": "2027-01-01T20:44:48.616363+00:00",
-      "updated_at": "2027-01-01T20:45:01.310500+00:00",
+      "updated_at": "2027-01-02T00:32:43.104629+00:00",
       "youtube_video_id": "_3dN_WksdZk",
       "youtube_url": "https://youtube.com/shorts/_3dN_WksdZk",
       "youtube_status": "scheduled",
       "facebook_video_id": "2497466690994060",
       "facebook_post_id": "122096240325613442",
       "facebook_url": "https://www.facebook.com/reel/2497466690994060",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "2497466690994060_1222247120509508",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-02T00:32:43.104615+00:00"
     },
     {
       "topic_key": "the-1944-british-radar-anomaly-that-defied-atmospheric-physi-c7af44d9",
@@ -3103,14 +3115,17 @@
       "thumbnail_headline": "레이더 유령",
       "id": "3d8efeb7-874d-433e-a2cb-2b6e67a46088",
       "created_at": "2027-01-01T20:47:01.969266+00:00",
-      "updated_at": "2027-01-01T20:47:15.095777+00:00",
+      "updated_at": "2027-01-02T00:32:45.454073+00:00",
       "youtube_video_id": "G210odal2Zc",
       "youtube_url": "https://youtube.com/shorts/G210odal2Zc",
       "youtube_status": "scheduled",
       "facebook_video_id": "1231272836132780",
       "facebook_post_id": "122100990075605742",
       "facebook_url": "https://www.facebook.com/reel/1231272836132780",
-      "facebook_status": "published"
+      "facebook_status": "published",
+      "facebook_comment_id": "1231272836132780_30487167417637649",
+      "facebook_comment_status": "posted",
+      "facebook_comment_at": "2027-01-02T00:32:45.454058+00:00"
     }
   ],
   "used_topics": [
@@ -4881,6 +4896,46 @@
       "status": "ok",
       "message": "2273178923615032_1518316370243617",
       "created_at": "2027-01-01T22:02:37.135334+00:00"
+    },
+    {
+      "video_id": "489e16ae-508e-4065-96b1-08df5dec4e99",
+      "platform": "comment",
+      "language": "es",
+      "status": "ok",
+      "message": "4708196726131802_1212236754642573",
+      "created_at": "2027-01-02T00:32:35.315817+00:00"
+    },
+    {
+      "video_id": "0fd83baf-8538-47f0-8ac9-e20385e2071d",
+      "platform": "comment",
+      "language": "de",
+      "status": "ok",
+      "message": "1088452814280128_1498499989052531",
+      "created_at": "2027-01-02T00:32:38.289328+00:00"
+    },
+    {
+      "video_id": "273e18a5-1346-4564-85e2-37a986592b36",
+      "platform": "comment",
+      "language": "fr",
+      "status": "ok",
+      "message": "1950123932814822_1493120792353272",
+      "created_at": "2027-01-02T00:32:40.730847+00:00"
+    },
+    {
+      "video_id": "390f5bf1-0d70-4140-a0f3-a35c8c93dab6",
+      "platform": "comment",
+      "language": "ja",
+      "status": "ok",
+      "message": "2497466690994060_1222247120509508",
+      "created_at": "2027-01-02T00:32:43.576990+00:00"
+    },
+    {
+      "video_id": "3d8efeb7-874d-433e-a2cb-2b6e67a46088",
+      "platform": "comment",
+      "language": "ko",
+      "status": "ok",
+      "message": "1231272836132780_30487167417637649",
+      "created_at": "2027-01-02T00:32:45.908088+00:00"
     }
   ]
 }
