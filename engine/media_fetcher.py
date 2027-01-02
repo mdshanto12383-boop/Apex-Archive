@@ -13,15 +13,39 @@ BAD_PIXABAY_WORDS = {
     "logo", "watermark", "shutterstock", "getty", "istock", "vecteezy",
     "template", "mockup", "frame", "border", "banner", "poster", "icon",
     "sticker", "brand", "ad", "sale", "promo", "flyer",
-    # Synthetic text / UI / chart artifacts
-    "text", "typography", "sign", "caption", "subtitle", "infographic",
-    "diagram", "chart", "graph", "screenshot", "ui", "interface", "widget",
-    "meme", "quote", "letter", "font", "cartoon", "comic", "clipart", "emoji",
+    # Synthetic UI / meme / cartoon artifacts (intentionally exclude broad
+    # caption/subtitle/diagram words so valid science/space B-roll passes)
+    "typography", "infographic", "screenshot", "ui", "interface", "widget",
+    "meme", "quote", "font", "cartoon", "comic", "clipart", "emoji",
     # Off-domain lifestyle artifacts
     "selfie", "influencer", "fashion", "makeup", "beauty", "fitness", "gym",
     "workout", "cooking", "kitchen", "food", "party", "wedding", "baby",
     "family", "shopping", "coffee", "cafe", "restaurant", "smartphone", "laptop",
 }
+
+SCIENCE_SPACE_ALLOWLIST = {
+    "space", "nebula", "galaxy", "telescope", "observatory", "cosmos",
+    "astronomy", "starfield", "planet", "orbit", "waveform", "spectrum",
+    "radar", "satellite", "science", "physics", "universe", "astrophysics",
+}
+
+
+def _is_pixabay_tag_allowed(tags: str) -> bool:
+    """Block bad artifacts while ensuring valid science/space B-roll is never dropped
+    by overly broad words like 'caption', 'subtitle', or 'diagram'.
+    """
+    tag_words = {w.strip() for w in tags.lower().replace(",", " ").split() if w.strip()}
+    if not tag_words:
+        return True
+    has_science = bool(tag_words & SCIENCE_SPACE_ALLOWLIST)
+    # Hard-block watermarks/branding/lifestyle regardless of domain
+    hard_block = BAD_PIXABAY_WORDS - {"infographic"}
+    if tag_words & hard_block:
+        return False
+    # Allow diagram/infographic-tagged hits only when clearly astronomy/science
+    if "infographic" in tag_words and not has_science:
+        return False
+    return True
 
 
 def generate_flux_image(prompt: str, out_path: Path, steps: int = 4) -> Optional[Path]:
@@ -80,7 +104,7 @@ def fetch_pixabay_image(query: str, out_path: Path, orientation: str = "horizont
         hits = r.json().get("hits") or []
         for h in hits:
             tags = str(h.get("tags", "")).lower()
-            if any(bad in tags for bad in BAD_PIXABAY_WORDS):
+            if not _is_pixabay_tag_allowed(tags):
                 continue
             img_url = h.get("largeImageURL") or h.get("webformatURL")
             if not img_url:

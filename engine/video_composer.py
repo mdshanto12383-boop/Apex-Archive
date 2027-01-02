@@ -98,6 +98,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Karaoke,{font_name},{sub_size},&H0042B9F5,&H00FCFAF8,&H000D0705,&H88000000,-1,0,0,0,100,100,0.5,0,1,4.5,2.5,2,85,85,{margin_v},1
 Style: Hook,{font_name},{hook_size},&H00FCFAF8,&H00FCFAF8,&H000D0705,&H96000000,-1,0,0,0,100,100,1.5,0,1,4,2,8,90,90,295,1
 Style: Era,{font_name},{era_size},&H00EED322,&H00EED322,&H000D0705,&H96000000,-1,0,0,0,100,100,2.5,0,1,3,1.5,8,90,90,360,1
+Style: CTACard,{font_name},{era_size + 4},&H00FCFAF8,&H0042B9F5,&H000D0705,&H8C080C16,-1,0,0,0,100,100,1.2,0,3,14,0,8,90,90,{305 if is_vert else 78},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -158,10 +159,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 t_local += c_dur
         cursor += dur
 
-    # Concise localized closing CTA during the final ~3.5s (high-contrast, safe-zone)
+    # Concise localized closing CTA during the final ~4.0s (3-5s) on a subtle dark scrim/card
     cta_text = CLOSING_CTA_TEXT.get(lang, CLOSING_CTA_TEXT["en"])
     if cta_text and total_dur >= 12.0:
-        cta_start = max(0.0, total_dur - 3.5)
+        cta_start = max(0.0, total_dur - 4.0)
         cta_clamped = _clamp_overlay_text(
             cta_text,
             max_chars=18 if lang in ("ja", "ko") else 34,
@@ -170,7 +171,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         )
         if cta_clamped:
             lines.append(
-                f"Dialogue: 2,{_fmt_ass_time(cta_start)},{_fmt_ass_time(total_dur)},Era,,0,0,0,,{{\\an8\\fad(250,350)}}{_esc_ass(cta_clamped)}\n"
+                f"Dialogue: 2,{_fmt_ass_time(cta_start)},{_fmt_ass_time(total_dur)},CTACard,,0,0,0,,{{\\an8\\fad(300,400)}}{_esc_ass(cta_clamped)}\n"
             )
 
     out_ass.parent.mkdir(parents=True, exist_ok=True)
@@ -190,19 +191,26 @@ CLOSING_CTA_TEXT: Dict[str, str] = {
 }
 
 BROLL_PRIORITY_KEYWORDS = (
-    "control room", "telescope", "observatory", "starfield", "galaxy",
-    "nebula", "cosmos", "cosmic", "space", "deep space", "satellite",
-    "radar", "signal", "antenna", "universe", "planet", "orbit",
+    "control room", "telescope", "observatory", "waveform", "oscilloscope",
+    "starfield", "galaxy", "nebula", "dark space", "cosmos", "cosmic",
+    "space", "deep space", "satellite", "radar", "signal", "antenna",
+    "universe", "planet", "orbit", "spectrum", "anomaly",
 )
 
 
-def _split_long_shots(scenes: List[Dict], pad: float) -> List[Dict]:
-    """Break long 6–8s+ shots (especially cosmic/control-room/telescope B-roll)
-    into crisp 2.5–3.5s sub-shots with distinct Ken Burns motion presets.
+def _split_long_shots(scenes: List[Dict], pad: float, is_short: bool = True) -> List[Dict]:
+    """Subdivide long holds (especially telescope, waveform, nebula & dark space B-roll):
+    - Shorts: 2.5–3.5s crisp cuts
+    - Long-form (medium/deep_dive): 3.5–5.5s varied documentary cuts
+    Each sub-shot receives a distinct Ken Burns zoom/pan motion preset.
     """
     expanded: List[Dict] = []
     motion_idx = 0
     total_scenes = len(scenes)
+    min_seg, max_seg, broll_trigger, gen_trigger = (
+        (2.5, 3.5, 3.6, 5.0) if is_short else (3.5, 5.5, 5.6, 7.0)
+    )
+
     for idx, sc in enumerate(scenes):
         clip_dur = float(sc["duration"]) + (pad if idx < total_scenes - 1 else 0.0)
         prompt_blob = (
@@ -210,17 +218,29 @@ def _split_long_shots(scenes: List[Dict], pad: float) -> List[Dict]:
         ).lower()
         is_broll = any(k in prompt_blob for k in BROLL_PRIORITY_KEYWORDS)
 
-        # Target 2.5–3.5s per cut for B-roll or any shot >= 5.2s
-        if clip_dur > (3.8 if is_broll else 5.2):
-            target_seg = 2.9 if is_broll else 3.2
+        if clip_dur > (broll_trigger if is_broll else gen_trigger):
+            target_seg = (min_seg + max_seg) / 2.0
             parts = max(2, int(round(clip_dur / target_seg)))
-            # Keep every cut within comfortable 2.4–3.6s bounds
-            while parts > 1 and (clip_dur / parts) < 2.4:
+            while parts > 1 and (clip_dur / parts) < min_seg:
                 parts -= 1
-            while (clip_dur / parts) > 3.6:
+            while (clip_dur / parts) > max_seg:
                 parts += 1
-            seg_dur = clip_dur / parts
-            for _ in range(parts):
+            # Slight deterministic variation across sub-cuts on long-form, clamped strictly within [min_seg, max_seg]
+            if not is_short and parts >= 2:
+                avg = clip_dur / parts
+                room = min(avg - min_seg, max_seg - avg, 0.45)
+                if room > 0.05:
+                    durs = []
+                    for i in range(parts):
+                        if parts % 2 == 1 and i == parts - 1:
+                            durs.append(avg)
+                        else:
+                            durs.append(avg + (room if i % 2 == 0 else -room))
+                else:
+                    durs = [avg] * parts
+            else:
+                durs = [clip_dur / parts] * parts
+            for seg_dur in durs:
                 expanded.append({
                     "image_path": sc["image_path"],
                     "duration": seg_dur,
@@ -372,11 +392,12 @@ def compose_video(
 
     clips: List[Path] = []
     durs: List[float] = []
+    is_short = video_format == "short"
     # Use xfade only on compact short-form clip counts; long subdivided renders use fast concat
-    base_pad = xfade_dur if len(scenes) <= 18 else 0.0
-    shots = _split_long_shots(scenes, pad=base_pad)
+    base_pad = xfade_dur if (is_short and len(scenes) <= 18) else 0.0
+    shots = _split_long_shots(scenes, pad=base_pad, is_short=is_short)
     if len(shots) > 18 and base_pad > 0:
-        shots = _split_long_shots(scenes, pad=0.0)
+        shots = _split_long_shots(scenes, pad=0.0, is_short=is_short)
     for idx, sh in enumerate(shots):
         clip_path = work_dir / f"clip_{idx:03d}.mp4"
         _render_scene_clip(Path(sh["image_path"]), sh["duration"], width, height, fps, clip_path, sh["motion_idx"])
