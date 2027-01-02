@@ -727,6 +727,62 @@
       "prompt": "A glowing vintage computer printout highlighting the letters WOW in red ink, dark obsidian cosmic rim lighting, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-cyan rim lighting, mobile-first clarity",
       "headline": "1977년의 전파",
       "created_at": "2027-01-02T01:44:53.451629+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "en",
+      "bg_hash": "bce25b0be9891179",
+      "prompt": "Single bold Viking lander silhouette, strong figure-ground contrast, dark obsidian cosmic rim lighting, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-cyan rim lighting, mobile-first clarity",
+      "headline": "FOUND LIFE ON MARS?",
+      "created_at": "2027-01-02T04:40:06.376472+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "es",
+      "bg_hash": "ccb5753d7d2477d1",
+      "prompt": "Single bold Viking lander silhouette, strong figure-ground contrast, dark obsidian cosmic rim lighting, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-cyan rim lighting, mobile-first clarity",
+      "headline": "¿VIDA EN MARTE?",
+      "created_at": "2027-01-02T04:48:34.113937+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "de",
+      "bg_hash": "e024570b6c32b59c",
+      "prompt": "Single bold Viking lander silhouette, strong figure-ground contrast, dark obsidian cosmic rim lighting, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-cyan rim lighting, mobile-first clarity",
+      "headline": "LEBEN AUF DEM MARS?",
+      "created_at": "2027-01-02T04:57:43.721683+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "fr",
+      "bg_hash": "e3a19853c6b21ce7",
+      "prompt": "Single bold Viking lander silhouette, strong figure-ground contrast, dark obsidian cosmic rim lighting, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-cyan rim lighting, mobile-first clarity",
+      "headline": "VIE SUR MARS ?",
+      "created_at": "2027-01-02T05:05:47.733839+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "pt",
+      "bg_hash": "584f8940df072101",
+      "prompt": "Single bold Viking lander silhouette, strong figure-ground contrast, dark obsidian cosmic rim lighting, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-cyan rim lighting, mobile-first clarity",
+      "headline": "ACHOU VIDA EM MARTE?",
+      "created_at": "2027-01-02T05:15:13.342683+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "ja",
+      "bg_hash": "91567cd484782be0",
+      "prompt": "Single bold Viking lander silhouette, strong figure-ground contrast, dark obsidian cosmic rim lighting, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-cyan rim lighting, mobile-first clarity",
+      "headline": "火星で生命を発見？",
+      "created_at": "2027-01-02T05:24:48.103010+00:00"
+    },
+    {
+      "video_id": null,
+      "language": "ko",
+      "bg_hash": "b0486f7bd1032075",
+      "prompt": "Single bold Viking lander silhouette, strong figure-ground contrast, dark obsidian cosmic rim lighting, no text, no logos, single bold focal subject, strong figure-ground separation, uncluttered dark obsidian background, dramatic golden-cyan rim lighting, mobile-first clarity",
+      "headline": "화성 생명체 발견?",
+      "created_at": "2027-01-02T05:35:00.365838+00:00"
     }
   ]
 }
